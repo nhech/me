@@ -34,8 +34,9 @@ SOURCES = [
     "script.js",
     "profile.json",
 ]
-# copied verbatim into dist/, not hashed or checked
-EXTRAS = ["CNAME"]
+# copied verbatim; hashed so the stamp moves when they change, but kept out of the
+# gzipped page-weight figure — a visitor only downloads the CV if they click it
+EXTRAS = ["CNAME", "cv.pdf"]
 PAGES = [s for s in SOURCES if s.endswith(".html")]
 
 
@@ -67,7 +68,7 @@ def main():
 
     # content hash over the sources, in a stable order
     h = hashlib.sha256()
-    for s in SOURCES:
+    for s in SOURCES + [e for e in EXTRAS if (ROOT / e).exists()]:
         h.update(s.encode())
         h.update((ROOT / s).read_bytes())
     stamp_hash = h.hexdigest()[:7]
