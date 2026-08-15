@@ -1,27 +1,43 @@
 <!doctype html>
-<html lang="en">
+<html lang="vi">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Blog — Trịnh Duy Long</title>
-<meta name="description" content="Notes on backend engineering, wallets, payment systems and real-time services.">
+<meta name="description" content="Bài viết về backend, ví điện tử, hệ thống thanh toán và dịch vụ real-time.">
 <link rel="canonical" href="https://longtd.me/blog.html">
+<link rel="alternate" hreflang="vi" href="https://longtd.me/blog.html">
+<link rel="alternate" hreflang="en" href="https://longtd.me/en/blog.html">
+<link rel="alternate" hreflang="x-default" href="https://longtd.me/blog.html">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://longtd.me/blog.html">
+<meta property="og:locale" content="vi_VN">
 <meta property="og:title" content="Blog — Trịnh Duy Long">
 <meta property="og:site_name" content="longtd.me">
-<meta property="og:description" content="Notes on backend engineering, wallets, payment systems and real-time services.">
+<meta property="og:description" content="Bài viết về backend, ví điện tử, hệ thống thanh toán và dịch vụ real-time.">
+<meta property="og:image" content="https://longtd.me/og-vi.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="longtd.me — Tôi xây những hệ thống backend đáng tin cậy. Trịnh Duy Long, Backend Engineer.">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://longtd.me/og-vi.png">
 <meta name="theme-color" content="#0a0a0a">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" href="/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/geist-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/styles.css">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-GPVBMXMHC7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-GPVBMXMHC7');
+</script>
 </head>
 <body>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-<g id="i-ur" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></g>
 <g id="i-right" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></g>
 <g id="i-menu" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></g>
 </defs></svg>
@@ -31,19 +47,21 @@
     <nav class="nav" aria-label="Primary">
       <a class="brand" href="/">longtd.me</a>
       <div class="nav__links">
-        <a href="/#about">About</a>
-        <a href="/#projects">Projects</a>
+        <a href="/#work">Dự án</a>
+        <a href="/#about">Giới thiệu</a>
         <a href="/blog.html" aria-current="page">Blog</a>
-        <a href="/#contact">Contact</a>
+        <a href="/#contact">Liên hệ</a>
       </div>
-      <a class="btn--sm nav__cta" href="mailto:longtd3012@gmail.com">Get in touch <svg width="14" height="14" viewBox="0 0 24 24"><use href="#i-ur"/></svg></a>
-      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu">
-        <span class="visually-hidden">Menu</span>
-        <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-menu"/></svg>
-      </button>
+      <div class="nav__end">
+        <div class="lang"><a class="lang__opt" href="/blog.html" hreflang="vi" aria-current="page">VI</a><a class="lang__opt" href="/en/blog.html" hreflang="en">EN</a></div>
+        <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu">
+          <span class="visually-hidden">Menu</span>
+          <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-menu"/></svg>
+        </button>
+      </div>
     </nav>
     <div class="nav__sheet" id="menu">
-      <a href="/#about">About</a><a href="/#projects">Projects</a><a href="/blog.html">Blog</a><a href="/#contact">Contact</a>
+      <a href="/#work">Dự án</a><a href="/#about">Giới thiệu</a><a href="/blog.html">Blog</a><a href="/#contact">Liên hệ</a>
     </div>
   </div>
 </header>
@@ -53,17 +71,17 @@
   <div class="container">
     <div class="section__head">
       <p class="section__eyebrow">BLOG</p>
-      <h1 class="section__title">Notes on backend and shipping<span class="tp">.</span></h1>
-      <p class="section__sub">Things I learned the hard way building wallets, payment systems and real-time services. Mostly backend, occasionally opinionated.</p>
+      <h1 class="section__title"><span>Viết về backend và chuyện ship sản phẩm</span><span class="tp">.</span></h1>
+      <p class="section__sub">Những thứ tôi học được theo cách khó nhằn khi làm ví, hệ thống thanh toán và dịch vụ real-time. Chủ yếu về backend, thỉnh thoảng hơi thiên kiến.</p>
     </div>
 
     <div class="ledger">
       <a class="ledger__row" href="/blog/idempotency.html">
         <time datetime="2026-08-06">2026-08-06</time>
-        <span class="ledger__title">Why every money-touching endpoint needs idempotency</span>
+        <span class="ledger__title">Vì sao mọi endpoint động đến tiền đều cần idempotency</span>
         <span class="ledger__tag">Backend</span>
-        <span class="ledger__read">8 min</span>
-        <svg class="ledger__arrow" width="14" height="14" viewBox="0 0 24 24"><use href="#i-right"/></svg>
+        <span class="ledger__read">8 phút</span>
+        <svg class="ledger__arrow" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-right"/></svg>
       </a>
     </div>
   </div>
@@ -71,7 +89,7 @@
 </main>
 
 <footer class="site-footer">
-  <div class="container"><span>© 2026 Trịnh Duy Long</span><b>BUILD 03c4807 · 2026-08-10 · 14 kB</b></div>
+  <div class="container"><span>© Long Trinh</span><b>BUILD 799649e · 2026-08-15 · 20 kB</b></div>
 </footer>
 
 <script src="/script.js" defer></script>

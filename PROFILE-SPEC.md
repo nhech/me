@@ -149,7 +149,7 @@ name first and the statement second, which is the correct order on a personal pr
 
 ## Section notes
 
-**Hero** — Badge (`SENIOR BACKEND ENGINEER · HANOI, VIETNAM · 9+ YEARS`) → Name (88px) → headline (32px,
+**Hero** — Badge (`SENIOR BACKEND ENGINEER · HANOI, VIETNAM · 10+ YEARS`) → Name (88px) → headline (32px,
 weight 400) → intro → `Email me` (filled) + `Download CV` (outlined) → inline email/LinkedIn →
 `profile.json` readout card (window chrome, two columns of `key → value` mono rows: role, focus, stack /
 built, scale, since).
@@ -238,7 +238,7 @@ Honour `prefers-reduced-motion`: drop rises, keep 150ms opacity fades.
 ## SEO
 
 - **Title** `Trịnh Duy Long — Backend Engineer`
-- **Description** `Backend engineer in Hanoi. Nine years building digital wallets, payment systems, NFT marketplaces and real-time AI platforms.`
+- **Description** `Backend engineer in Hanoi. Ten years building digital wallets, payment systems, NFT marketplaces and real-time AI platforms.`
 - **Keywords** backend engineer, digital wallet, payments, NFT marketplace, DeFi, NestJS, Node.js, Solidity, Kubernetes, Vietnam
 - **OpenGraph** `og:type=profile`, `og:url=https://longtd.me`, `og:image` 1200×630 rendered from the hero
 - **Twitter** `summary_large_image`

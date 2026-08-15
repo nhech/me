@@ -3,28 +3,40 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Why every money-touching endpoint needs idempotency — Trịnh Duy Long</title>
-<meta name="description" content="Retries are not an edge case. What actually happens when the same transfer arrives twice, and the cheapest way to make it safe.">
+<title data-vi="Vì sao mọi endpoint động đến tiền đều cần idempotency — Trịnh Duy Long">Why every money-touching endpoint needs idempotency — Trịnh Duy Long</title>
+<meta name="description" content="Retries are not an edge case. What actually happens when the same transfer arrives twice, and the cheapest way to make it safe." data-vi-content="Retry không phải trường hợp hiếm. Chuyện gì thực sự xảy ra khi cùng một lệnh chuyển tiền đến hai lần, và cách rẻ nhất để nó an toàn.">
 <link rel="canonical" href="https://longtd.me/blog/idempotency.html">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://longtd.me/blog/idempotency.html">
-<meta property="og:title" content="Why every money-touching endpoint needs idempotency">
+<meta property="og:title" content="Why every money-touching endpoint needs idempotency" data-vi-content="Vì sao mọi endpoint động đến tiền đều cần idempotency">
 <meta property="og:site_name" content="longtd.me">
-<meta property="og:description" content="Retries are not an edge case. What actually happens when the same transfer arrives twice, and the cheapest way to make it safe.">
+<meta property="og:description" content="Retries are not an edge case. What actually happens when the same transfer arrives twice, and the cheapest way to make it safe." data-vi-content="Retry không phải trường hợp hiếm. Chuyện gì thực sự xảy ra khi cùng một lệnh chuyển tiền đến hai lần, và cách rẻ nhất để nó an toàn.">
+<meta property="og:image" content="https://longtd.me/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="longtd.me — I build reliable backend systems. Trịnh Duy Long, Backend Engineer." data-vi-content="longtd.me — Tôi xây những hệ thống backend đáng tin cậy. Trịnh Duy Long, Kỹ sư Backend.">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://longtd.me/og.png">
 <meta name="theme-color" content="#0a0a0a">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" href="/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/geist-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/styles.css">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"BlogPosting","headline":"Why every money-touching endpoint needs idempotency","author":{"@type":"Person","name":"Trịnh Duy Long","url":"https://longtd.me"},"publisher":{"@type":"Person","name":"Trịnh Duy Long"},"mainEntityOfPage":"https://longtd.me/blog/idempotency.html"}
+</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-GPVBMXMHC7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-GPVBMXMHC7');
 </script>
 </head>
 <body>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-<g id="i-ur" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></g>
 <g id="i-left" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></g>
 <g id="i-menu" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></g>
 </defs></svg>
@@ -34,19 +46,21 @@
     <nav class="nav" aria-label="Primary">
       <a class="brand" href="/">longtd.me</a>
       <div class="nav__links">
-        <a href="/#about">About</a>
-        <a href="/#projects">Projects</a>
-        <a href="/blog.html" aria-current="page">Blog</a>
-        <a href="/#contact">Contact</a>
+        <a href="/#work" data-vi="Dự án">Work</a>
+        <a href="/#about" data-vi="Giới thiệu">About</a>
+        <a href="/blog.html" aria-current="page" data-vi="Blog">Notes</a>
+        <a href="/#contact" data-vi="Liên hệ">Contact</a>
       </div>
-      <a class="btn--sm nav__cta" href="mailto:longtd3012@gmail.com">Get in touch <svg width="14" height="14" viewBox="0 0 24 24"><use href="#i-ur"/></svg></a>
-      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu">
-        <span class="visually-hidden">Menu</span>
-        <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-menu"/></svg>
-      </button>
+      <div class="nav__end">
+        <div class="lang" data-lang-switch></div>
+        <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu">
+          <span class="visually-hidden">Menu</span>
+          <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-menu"/></svg>
+        </button>
+      </div>
     </nav>
     <div class="nav__sheet" id="menu">
-      <a href="/#about">About</a><a href="/#projects">Projects</a><a href="/blog.html">Blog</a><a href="/#contact">Contact</a>
+      <a href="/#work" data-vi="Dự án">Work</a><a href="/#about" data-vi="Giới thiệu">About</a><a href="/blog.html" data-vi="Blog">Notes</a><a href="/#contact" data-vi="Liên hệ">Contact</a>
     </div>
   </div>
 </header>
@@ -55,21 +69,21 @@
   <div class="container">
     <article class="article__inner">
 
-      <a class="back" href="/blog.html"><svg width="14" height="14" viewBox="0 0 24 24"><use href="#i-left"/></svg> Back to blog</a>
+      <a class="back" href="/blog.html"><svg width="14" height="14" viewBox="0 0 24 24"><use href="#i-left"/></svg> <span data-vi="Về trang blog">Back to blog</span></a>
 
       <p class="article__tag"><span class="chip chip--accent">Backend</span></p>
-      <h1>Why every money-touching endpoint needs idempotency</h1>
-      <p class="article__meta"><time datetime="2026-08-06">2026-08-06</time><i></i><span>8 MIN READ</span><i></i><span>TRỊNH DUY LONG</span></p>
+      <h1 data-vi="Vì sao mọi endpoint động đến tiền đều cần idempotency">Why every money-touching endpoint needs idempotency</h1>
+      <p class="article__meta"><time datetime="2026-08-06">2026-08-06</time><i></i><span data-vi="ĐỌC 8 PHÚT">8 MIN READ</span><i></i><span>TRỊNH DUY LONG</span></p>
 
       <hr class="article__rule">
 
       <div class="article__body">
-        <p class="lead">A retry is not an edge case. It is the normal behaviour of every mobile client on a bad connection, every load balancer with a timeout, and every queue with at-least-once delivery. If your transfer endpoint cannot tell the difference between a new request and a replay, you will move the same money twice.</p>
+        <p class="lead" data-vi="Retry không phải trường hợp hiếm. Nó là hành vi bình thường của mọi client di động sóng yếu, mọi load balancer có timeout, và mọi hàng đợi giao ít nhất một lần. Nếu endpoint chuyển tiền của bạn không phân biệt được đâu là yêu cầu mới và đâu là bản phát lại, bạn sẽ chuyển cùng một khoản tiền hai lần.">A retry is not an edge case. It is the normal behaviour of every mobile client on a bad connection, every load balancer with a timeout, and every queue with at-least-once delivery. If your transfer endpoint cannot tell the difference between a new request and a replay, you will move the same money twice.</p>
 
-        <p>On the wallet work at Mirailabs this was the first thing we designed, not the last. Below is the shape that survived production.</p>
+        <p data-vi="Ở mảng ví tại Mirailabs, đây là thứ chúng tôi thiết kế đầu tiên chứ không phải cuối cùng. Dưới đây là hình hài đã sống sót qua production.">On the wallet work at Mirailabs this was the first thing we designed, not the last. Below is the shape that survived production.</p>
 
-        <h2>The contract</h2>
-        <p>The client generates a key and owns it. The server stores the first result against that key and replays it verbatim for any repeat, including the status code.</p>
+        <h2 data-vi="Bản giao kèo">The contract</h2>
+        <p data-vi="Client tự sinh khoá và sở hữu nó. Server lưu kết quả đầu tiên gắn với khoá đó, rồi phát lại y nguyên cho mọi lần lặp, kể cả status code.">The client generates a key and owns it. The server stores the first result against that key and replays it verbatim for any repeat, including the status code.</p>
 
 <pre><code>POST /transfers
 Idempotency-Key: 9f2b41ac-...
@@ -78,19 +92,19 @@ Idempotency-Key: 9f2b41ac-...
 → 201  { id: "tr_81", status: "settled" }   replay, same key
 → 409  { error: "key_reused_with_different_body" }</code></pre>
 
-        <p>The 409 matters. If the same key arrives with a different payload, that is a client bug, and silently returning the old result hides it.</p>
+        <p data-vi="Con số 409 mới là điểm mấu chốt. Nếu cùng một khoá đến kèm payload khác, đó là bug phía client, và lặng lẽ trả về kết quả cũ chính là đang giấu nó đi.">The 409 matters. If the same key arrives with a different payload, that is a client bug, and silently returning the old result hides it.</p>
 
-        <h2>Where it actually breaks</h2>
-        <p>Storing the key after the write is the mistake everyone makes once. Two concurrent replays both miss the lookup, both proceed, and you are back where you started. The insert of the key and the write have to land in the same transaction.</p>
+        <h2 data-vi="Chỗ nó thực sự vỡ">Where it actually breaks</h2>
+        <p data-vi="Lưu khoá sau khi ghi là lỗi ai cũng mắc đúng một lần. Hai bản phát lại chạy song song cùng trượt bước tra cứu, cùng đi tiếp, và bạn quay về vạch xuất phát. Lệnh chèn khoá và lệnh ghi phải nằm trong cùng một transaction.">Storing the key after the write is the mistake everyone makes once. Two concurrent replays both miss the lookup, both proceed, and you are back where you started. The insert of the key and the write have to land in the same transaction.</p>
 
-        <blockquote>If the key and the write are not in one transaction, you do not have idempotency. You have a race that usually wins.</blockquote>
+        <blockquote data-vi="Nếu khoá và lệnh ghi không nằm trong một transaction thì bạn không có idempotency. Bạn có một cuộc đua mà thường là bạn thua.">If the key and the write are not in one transaction, you do not have idempotency. You have a race that usually wins.</blockquote>
 
-        <p>Keys expire. Twenty-four hours covered every legitimate retry we saw; anything older is a new intent, not a replay.</p>
+        <p data-vi="Khoá có hạn. Hai mươi tư giờ phủ được mọi lần retry hợp lệ chúng tôi gặp; cũ hơn thế thì đó là một ý định mới, không phải bản phát lại.">Keys expire. Twenty-four hours covered every legitimate retry we saw; anything older is a new intent, not a replay.</p>
       </div>
 
       <div class="article__foot">
-        <div><span>WRITTEN BY</span><strong>Trịnh Duy Long</strong></div>
-        <a class="btn--sm" href="/blog.html"><svg width="15" height="15" viewBox="0 0 24 24"><use href="#i-left"/></svg> All posts</a>
+        <div><span data-vi="NGƯỜI VIẾT">WRITTEN BY</span><strong>Trịnh Duy Long</strong></div>
+        <a class="btn--sm" href="/blog.html"><svg width="15" height="15" viewBox="0 0 24 24"><use href="#i-left"/></svg> <span data-vi="Tất cả bài viết">All posts</span></a>
       </div>
 
     </article>
@@ -98,7 +112,7 @@ Idempotency-Key: 9f2b41ac-...
 </main>
 
 <footer class="site-footer">
-  <div class="container"><span>© 2026 Trịnh Duy Long</span><b>BUILD a3f19c2 · 2026-08-06</b></div>
+  <div class="container"><span>© Long Trinh</span><b>BUILD a3f19c2 · 2026-08-06</b></div>
 </footer>
 
 <script src="/script.js" defer></script>
