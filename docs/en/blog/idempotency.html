@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Why every money-touching endpoint needs idempotency — Trịnh Duy Long</title>
 <meta name="description" content="Retries are not an edge case. What actually happens when the same transfer arrives twice, and the cheapest way to make it safe.">
+<meta name="keywords" content="idempotency, backend engineering, thiết kế API thanh toán, wallet system">
+<meta property="article:section" content="Backend">
+<meta property="article:tag" content="idempotency">
+<meta property="article:tag" content="backend engineering">
+<meta property="article:tag" content="thiết kế API thanh toán">
+<meta property="article:tag" content="wallet system">
 <link rel="canonical" href="https://longtd.me/en/blog/idempotency.html">
 <link rel="alternate" hreflang="vi" href="https://longtd.me/blog/idempotency.html">
 <link rel="alternate" hreflang="en" href="https://longtd.me/en/blog/idempotency.html">
@@ -26,7 +32,7 @@
 <link rel="preload" href="/fonts/geist-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/styles.css">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"BlogPosting","headline":"Why every money-touching endpoint needs idempotency","author":{"@type":"Person","name":"Trịnh Duy Long","url":"https://longtd.me"},"publisher":{"@type":"Person","name":"Trịnh Duy Long"},"mainEntityOfPage":"https://longtd.me/blog/idempotency.html"}
+{"@context":"https://schema.org","@type":"BlogPosting","headline":"Why every money-touching endpoint needs idempotency","author":{"@type":"Person","name":"Trịnh Duy Long","url":"https://longtd.me"},"publisher":{"@type":"Person","name":"Trịnh Duy Long"},"keywords":"idempotency, backend engineering, thiết kế API thanh toán, wallet system","mainEntityOfPage":"https://longtd.me/blog/idempotency.html"}
 </script>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-GPVBMXMHC7"></script>
@@ -42,6 +48,7 @@
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <g id="i-left" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></g>
+<g id="i-right" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></g>
 <g id="i-menu" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></g>
 </defs></svg>
 
@@ -70,7 +77,7 @@
 </header>
 
 <main class="article">
-  <div class="container">
+  <div class="container article__layout">
     <article class="article__inner">
 
       <a class="back" href="/en/blog.html"><svg width="14" height="14" viewBox="0 0 24 24"><use href="#i-left"/></svg> <span>Back to blog</span></a>
@@ -107,16 +114,45 @@ Idempotency-Key: 9f2b41ac-...
       </div>
 
       <div class="article__foot">
-        <div><span>WRITTEN BY</span><strong>Trịnh Duy Long</strong></div>
+        <div>
+          <span>WRITTEN BY</span>
+          <strong>Trịnh Duy Long</strong>
+          <p class="bio">I'm Long — you can call me Leo. I'm a backend engineer based in Vietnam, building systems for wallets, payments, and AI products — and, mostly on my own, FPlayZone.</p>
+        </div>
         <a class="btn--sm" href="/en/blog.html"><svg width="15" height="15" viewBox="0 0 24 24"><use href="#i-left"/></svg> <span>All posts</span></a>
       </div>
 
     </article>
+    <aside class="article__sidebar">
+      <div class="related">
+        <p class="section__eyebrow">RELATED</p>
+        <div class="ledger">
+          <a class="ledger__row" href="/en/blog/fplayzone-1-idea.html">
+            <span class="ledger__title">Part 1: FPlayZone started from something that annoyed me, just a regular badminton player</span>
+            <span class="ledger__tag">Product</span>
+            <span class="ledger__read">10 min</span>
+            <svg class="ledger__arrow" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-right"/></svg>
+          </a>
+          <a class="ledger__row" href="/en/blog/fplayzone-2-design.html">
+            <span class="ledger__title">Part 2: for a guy who only knows backend code and has zero design eye, UI/UX was pure torture</span>
+            <span class="ledger__tag">Product</span>
+            <span class="ledger__read">9 min</span>
+            <svg class="ledger__arrow" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-right"/></svg>
+          </a>
+          <a class="ledger__row" href="/en/blog/fplayzone-4-launch.html">
+            <span class="ledger__title">Part 4: after everything, I actually made it happen</span>
+            <span class="ledger__tag">Product</span>
+            <span class="ledger__read">9 min</span>
+            <svg class="ledger__arrow" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-right"/></svg>
+          </a>
+        </div>
+      </div>
+    </aside>
   </div>
 </main>
 
 <footer class="site-footer">
-  <div class="container"><span>© Long Trinh</span><b>BUILD 799649e · 2026-08-15 · 20 kB</b></div>
+  <div class="container"><span>© Long Trinh</span><b>BUILD a097307 · 63 kB</b></div>
 </footer>
 
 <script src="/script.js" defer></script>

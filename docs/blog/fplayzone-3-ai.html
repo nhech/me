@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phần 3: cảm giác thất bại khi nhìn lại thứ mình làm, và sáu tháng tôi bỏ dở dự án — Trịnh Duy Long</title>
+<meta name="description" content="Thiết kế, ý tưởng, và cuối cùng là cả app di động — quãng thời gian mà công cụ AI đi từ chỗ 'có thì tốt' thành lý do một kỹ sư backend một mình vẫn ra được sản phẩm thật.">
+<meta name="keywords" content="FPlayZone, Pencil design tool, AI thiết kế UI, AI coding agent">
+<meta property="article:section" content="FPlayZone">
+<meta property="article:tag" content="FPlayZone">
+<meta property="article:tag" content="Pencil design tool">
+<meta property="article:tag" content="AI thiết kế UI">
+<meta property="article:tag" content="AI coding agent">
+<link rel="canonical" href="https://longtd.me/blog/fplayzone-3-ai.html">
+<link rel="alternate" hreflang="vi" href="https://longtd.me/blog/fplayzone-3-ai.html">
+<link rel="alternate" hreflang="en" href="https://longtd.me/en/blog/fplayzone-3-ai.html">
+<link rel="alternate" hreflang="x-default" href="https://longtd.me/blog/fplayzone-3-ai.html">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://longtd.me/blog/fplayzone-3-ai.html">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="Phần 3: cảm giác thất bại khi nhìn lại thứ mình làm, và sáu tháng tôi bỏ dở dự án">
+<meta property="og:site_name" content="longtd.me">
+<meta property="og:description" content="Thiết kế, ý tưởng, và cuối cùng là cả app di động — quãng thời gian mà công cụ AI đi từ chỗ 'có thì tốt' thành lý do một kỹ sư backend một mình vẫn ra được sản phẩm thật.">
+<meta property="og:image" content="https://longtd.me/og-vi.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="longtd.me — Tôi xây những hệ thống backend đáng tin cậy. Trịnh Duy Long, Kỹ sư Backend.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://longtd.me/og-vi.png">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="preload" href="/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/geist-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","headline":"Part 3: the feeling of failure looking at what I'd built, and the six months I walked away from it","author":{"@type":"Person","name":"Trịnh Duy Long","url":"https://longtd.me"},"publisher":{"@type":"Person","name":"Trịnh Duy Long"},"keywords":"FPlayZone, Pencil design tool, AI thiết kế UI, AI coding agent","mainEntityOfPage":"https://longtd.me/blog/fplayzone-3-ai.html"}
+</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-GPVBMXMHC7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-GPVBMXMHC7');
+</script>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<g id="i-left" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></g>
+<g id="i-right" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></g>
+<g id="i-menu" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></g>
+</defs></svg>
+
+<header class="site-header">
+  <div class="container">
+    <nav class="nav" aria-label="Primary">
+      <a class="brand" href="/">longtd.me</a>
+      <div class="nav__links">
+        <a href="/#work">Dự án</a>
+        <a href="/#about">Giới thiệu</a>
+        <a href="/blog.html" aria-current="page">Blog</a>
+        <a href="/#contact">Liên hệ</a>
+      </div>
+      <div class="nav__end">
+        <div class="lang"><a class="lang__opt" href="/blog/fplayzone-3-ai.html" hreflang="vi" aria-current="page">VI</a><a class="lang__opt" href="/en/blog/fplayzone-3-ai.html" hreflang="en">EN</a></div>
+        <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu">
+          <span class="visually-hidden">Menu</span>
+          <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-menu"/></svg>
+        </button>
+      </div>
+    </nav>
+    <div class="nav__sheet" id="menu">
+      <a href="/#work">Dự án</a><a href="/#about">Giới thiệu</a><a href="/blog.html">Blog</a><a href="/#contact">Liên hệ</a>
+    </div>
+  </div>
+</header>
+
+<main class="article">
+  <div class="container article__layout">
+    <article class="article__inner">
+
+      <a class="back" href="/blog.html"><svg width="14" height="14" viewBox="0 0 24 24"><use href="#i-left"/></svg> <span>Về trang blog</span></a>
+
+      <p class="article__tag"><a class="chip chip--accent chip--product" href="https://fplayzone.com" target="_blank" rel="noopener"><img src="/img/logo-fplayzone.png" alt="" width="16" height="16"> FPlayZone</a></p>
+      <h1>Phần 3: cảm giác thất bại khi nhìn lại thứ mình làm, và sáu tháng tôi bỏ dở dự án</h1>
+      <p class="article__meta"><time datetime="2026-08-10">2026-08-10</time><i></i><span>ĐỌC 11 PHÚT</span><i></i><span>TRỊNH DUY LONG</span></p>
+
+      <hr class="article__rule">
+
+      <div class="article__body">
+        <p class="lead">Bức tường thiết kế ở phần trước không được giải quyết vì tôi giỏi thiết kế hơn. Nó được giải quyết vì công cụ AI đủ giỏi đến mức kỹ năng thiết kế tôi thiếu không còn là nút thắt nữa.</p>
+
+        <p>Nó bắt đầu từ trước cả phần thiết kế, ngay từ ý tưởng. Làm một mình thì không có ai ngồi đối diện để tranh luận xem cái gì thực sự cần có ở v1 — nên phần lớn việc xác định phạm vi ban đầu, cân nhắc giữa cái một app đặt sân cầu lông thực sự cần và cái chỉ là 'có thì tốt', diễn ra bằng cách trao đổi với AI thay vì một co-founder mà tôi không có.</p>
+
+        <p>Nhiều cuộc trong số đó là tranh luận thu hẹp phạm vi, không phải mở rộng. Có tìm đối thủ trong app chính hay để nó là một tính năng riêng biệt sau này? Xây phía chủ sân trước hay phía người chơi trước? Câu trả lời gần như luôn là: cắt bớt. Không có ai ngồi cạnh để nói 'thôi làm luôn cả hai đi' hay để cản tôi làm cả hai cùng lúc — nhưng cũng không có ai để nói 'cái này đủ rồi, dừng lại'. AI đóng vai cả hai, đủ tốt để tôi không phải tự tranh luận một mình trong đầu.</p>
+
+        <h2>Rồi công cụ thiết kế bắt kịp</h2>
+        <p>Thứ thực sự kéo tôi ra khỏi sáu tháng đó là Pencil — một công cụ thiết kế làm đúng việc này, làm việc cùng AI. Tôi mở nó lên vì tò mò nhiều hơn là hy vọng, nửa nghĩ bụng sẽ lại là một phiên bản khác của những nỗ lực tầm thường của chính mình. Nhưng thứ hiện ra lại là những màn hình thực sự trông ra dáng — phân cấp thị giác thật, khoảng cách thật, màu sắc ăn ý với nhau mà tôi không phải tự tranh cãi với chính mình từng chút một. Tôi nhớ mình đã ngồi nhìn nó lâu hơn mức cần thiết. Cảm giác đó là toàn bộ lý do dự án khởi động lại.</p>
+
+        <figure>
+          <img src="/img/fplayzone-venues.jpg" width="1600" height="1000" loading="lazy" alt="FPlayZone Partner Console venue list showing 11 venues and 50 courts with ratings and booking counts">
+          <figcaption>Mười một cơ sở, năm mươi sân — thứ Pencil đưa ra khi tôi thử lại lần nữa.</figcaption>
+        </figure>
+
+        <p>Thay vì tự tay viết CSS và đoán mò khoảng cách, tôi có được một file thiết kế thật sự làm nguồn sự thật duy nhất — một bản spec, một bộ token, và mọi màn hình được build khớp chính xác với nó thay vì áng chừng. Một thay đổi đó thôi đã giúp sản phẩm trông ra dáng hơn cả một năm tôi tự mò mẫm.</p>
+
+        <p>Cái khác biệt lớn nhất trong công việc hàng ngày không phải là màn hình đẹp hơn, mà là tôi không còn phải tự quyết định 'đẹp' nghĩa là gì mỗi lần ngồi xuống làm. Quyết định đó chỉ cần đưa ra một lần, ở cấp độ token — khoảng cách nào, cỡ chữ nào, màu nào đi với màu nào — rồi mọi màn hình sau đó chỉ còn là lắp ráp đúng theo bản đó. Vấn đề gu thẩm mỹ, thứ vốn chậm và cô đơn khi làm một mình, bất ngờ trở thành vấn đề tuân thủ một bản spec đã có sẵn — dễ hơn nhiều.</p>
+
+        <h2>Rồi đến code bắt kịp</h2>
+        <p>Mảnh cuối cùng là code có thể theo kịp. App di động — hai trải nghiệm đầy đủ trong một app, một bên cho người chơi, một bên cho chủ sân, mỗi bên vài chục màn hình — là phần tôi né lâu nhất, vì đó là phần nặng thiết kế nhất. Khi một AI coding agent có thể lấy file thiết kế đó và build từng màn hình khớp với nó, tôi đi qua toàn bộ app từng màn hình một, đối chiếu từng cái với bản spec, và đó lại trở thành quãng nhanh nhất trong cả dự án — phần tôi tưởng sẽ mất vài tháng chỉ mất khoảng mười ngày.</p>
+
+        <figure>
+          <img src="/img/fplayzone-news.jpg" width="700" height="1517" loading="lazy" alt="FPlayZone news and stories screen built during the ten-day mobile build">
+          <figcaption>Một trong số hàng chục màn hình được build và đối chiếu với spec trong mười ngày đó.</figcaption>
+        </figure>
+
+        <p>Mười ngày đó có nhịp điệu riêng, khác hẳn năm trước. Mỗi màn hình đi qua ba bước: build khớp spec, tôi mở lên đối chiếu, rồi hoặc chốt hoặc chỉ ra chỗ chưa khớp để build lại. Có ngày đi qua hai mươi màn hình như vậy. Sau một năm mà một tuần chỉ nhích được vài phần trăm, cảm giác thấy tiến độ chạy thật mỗi ngày — thậm chí mỗi giờ — là thứ giữ tôi làm liên tục không nghỉ suốt mười ngày đó.</p>
+
+        <p>Không cái nào trong số này tự đưa ra quyết định sản phẩm thay tôi — tôi vẫn phải bắt được những màn hình khớp spec về mặt kỹ thuật nhưng không thực sự hợp lý, vẫn phải quyết app nên làm gì trước khi có gì build được nó. Điều thay đổi là phần tôi yếu nhất không còn là phần quyết định mọi thứ khác mất bao lâu.</p>
+      </div>
+
+      <div class="article__foot">
+        <div>
+          <span>NGƯỜI VIẾT</span>
+          <strong>Trịnh Duy Long</strong>
+          <p class="bio">Mình là Long — bạn cứ gọi mình là Leo cũng được. Mình là kỹ sư backend sống ở Việt Nam, xây các hệ thống cho ví điện tử, thanh toán và sản phẩm AI — và, phần lớn một mình, cả FPlayZone.</p>
+        </div>
+        <a class="btn--sm" href="/blog.html"><svg width="15" height="15" viewBox="0 0 24 24"><use href="#i-left"/></svg> <span>Tất cả bài viết</span></a>
+      </div>
+
+    </article>
+    <aside class="article__sidebar">
+      <div class="related">
+        <p class="section__eyebrow">LIÊN QUAN</p>
+        <div class="ledger">
+          <a class="ledger__row" href="/blog/fplayzone-6-player-app.html">
+            <span class="ledger__title">Phần 6: câu chuyện của một người chơi thể thao, và những gì tôi muốn app này làm được cho họ</span>
+            <span class="ledger__tag">FPlayZone</span>
+            <span class="ledger__read">9 phút</span>
+            <svg class="ledger__arrow" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-right"/></svg>
+          </a>
+          <a class="ledger__row" href="/blog/fplayzone-2-design.html">
+            <span class="ledger__title">Phần 2: với một thằng chỉ quen code backend, không có mắt thẩm mỹ, thiết kế UI/UX là một cực hình</span>
+            <span class="ledger__tag">FPlayZone</span>
+            <span class="ledger__read">9 phút</span>
+            <svg class="ledger__arrow" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-right"/></svg>
+          </a>
+          <a class="ledger__row" href="/blog/fplayzone-5-partner-system.html">
+            <span class="ledger__title">Phần 5: FPlayZone là gì, và nó thực sự có những gì bên trong?</span>
+            <span class="ledger__tag">FPlayZone</span>
+            <span class="ledger__read">9 phút</span>
+            <svg class="ledger__arrow" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-right"/></svg>
+          </a>
+        </div>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container"><span>© Long Trinh</span><b>BUILD a097307 · 63 kB</b></div>
+</footer>
+
+<script src="/script.js" defer></script>
+</body>
+</html>

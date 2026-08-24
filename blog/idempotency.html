@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title data-vi="Vì sao mọi endpoint động đến tiền đều cần idempotency — Trịnh Duy Long">Why every money-touching endpoint needs idempotency — Trịnh Duy Long</title>
 <meta name="description" content="Retries are not an edge case. What actually happens when the same transfer arrives twice, and the cheapest way to make it safe." data-vi-content="Retry không phải trường hợp hiếm. Chuyện gì thực sự xảy ra khi cùng một lệnh chuyển tiền đến hai lần, và cách rẻ nhất để nó an toàn.">
+<meta name="keywords" content="idempotency, backend engineering, thiết kế API thanh toán, wallet system">
+<meta property="article:section" content="Backend">
+<meta property="article:tag" content="idempotency">
+<meta property="article:tag" content="backend engineering">
+<meta property="article:tag" content="thiết kế API thanh toán">
+<meta property="article:tag" content="wallet system">
 <link rel="canonical" href="https://longtd.me/blog/idempotency.html">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://longtd.me/blog/idempotency.html">
@@ -22,7 +28,7 @@
 <link rel="preload" href="/fonts/geist-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/styles.css">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"BlogPosting","headline":"Why every money-touching endpoint needs idempotency","author":{"@type":"Person","name":"Trịnh Duy Long","url":"https://longtd.me"},"publisher":{"@type":"Person","name":"Trịnh Duy Long"},"mainEntityOfPage":"https://longtd.me/blog/idempotency.html"}
+{"@context":"https://schema.org","@type":"BlogPosting","headline":"Why every money-touching endpoint needs idempotency","author":{"@type":"Person","name":"Trịnh Duy Long","url":"https://longtd.me"},"publisher":{"@type":"Person","name":"Trịnh Duy Long"},"keywords":"idempotency, backend engineering, thiết kế API thanh toán, wallet system","mainEntityOfPage":"https://longtd.me/blog/idempotency.html"}
 </script>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-GPVBMXMHC7"></script>
@@ -38,6 +44,7 @@
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <g id="i-left" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></g>
+<g id="i-right" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></g>
 <g id="i-menu" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></g>
 </defs></svg>
 
@@ -66,7 +73,7 @@
 </header>
 
 <main class="article">
-  <div class="container">
+  <div class="container article__layout">
     <article class="article__inner">
 
       <a class="back" href="/blog.html"><svg width="14" height="14" viewBox="0 0 24 24"><use href="#i-left"/></svg> <span data-vi="Về trang blog">Back to blog</span></a>
@@ -103,11 +110,40 @@ Idempotency-Key: 9f2b41ac-...
       </div>
 
       <div class="article__foot">
-        <div><span data-vi="NGƯỜI VIẾT">WRITTEN BY</span><strong>Trịnh Duy Long</strong></div>
+        <div>
+          <span data-vi="NGƯỜI VIẾT">WRITTEN BY</span>
+          <strong>Trịnh Duy Long</strong>
+          <p class="bio" data-vi="Mình là Long — bạn cứ gọi mình là Leo cũng được. Mình là kỹ sư backend sống ở Việt Nam, xây các hệ thống cho ví điện tử, thanh toán và sản phẩm AI — và, phần lớn một mình, cả FPlayZone.">I'm Long — you can call me Leo. I'm a backend engineer based in Vietnam, building systems for wallets, payments, and AI products — and, mostly on my own, FPlayZone.</p>
+        </div>
         <a class="btn--sm" href="/blog.html"><svg width="15" height="15" viewBox="0 0 24 24"><use href="#i-left"/></svg> <span data-vi="Tất cả bài viết">All posts</span></a>
       </div>
 
     </article>
+    <aside class="article__sidebar">
+      <div class="related">
+        <p class="section__eyebrow" data-vi="LIÊN QUAN">RELATED</p>
+        <div class="ledger">
+          <a class="ledger__row" href="/blog/fplayzone-1-idea.html">
+            <span class="ledger__title" data-vi="Phần 1: FPlayZone bắt đầu từ sự khó chịu của chính tôi, một người chơi cầu lông bình thường">Part 1: FPlayZone started from something that annoyed me, just a regular badminton player</span>
+            <span class="ledger__tag">Product</span>
+            <span class="ledger__read" data-vi="10 phút">10 min</span>
+            <svg class="ledger__arrow" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-right"/></svg>
+          </a>
+          <a class="ledger__row" href="/blog/fplayzone-2-design.html">
+            <span class="ledger__title" data-vi="Phần 2: với một thằng chỉ quen code backend, không có mắt thẩm mỹ, thiết kế UI/UX là một cực hình">Part 2: for a guy who only knows backend code and has zero design eye, UI/UX was pure torture</span>
+            <span class="ledger__tag">Product</span>
+            <span class="ledger__read" data-vi="9 phút">9 min</span>
+            <svg class="ledger__arrow" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-right"/></svg>
+          </a>
+          <a class="ledger__row" href="/blog/fplayzone-4-launch.html">
+            <span class="ledger__title" data-vi="Phần 4: sau tất cả, tôi đã thực sự làm được nó rồi">Part 4: after everything, I actually made it happen</span>
+            <span class="ledger__tag">Product</span>
+            <span class="ledger__read" data-vi="9 phút">9 min</span>
+            <svg class="ledger__arrow" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-right"/></svg>
+          </a>
+        </div>
+      </div>
+    </aside>
   </div>
 </main>
 

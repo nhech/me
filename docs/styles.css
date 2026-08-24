@@ -162,6 +162,9 @@ img { max-width: 100%; height: auto; }
 .chip--accent { color: var(--text-muted); }
 /* on a --surface card the chip has to step up a level or it disappears into the panel */
 .chip--nested { background: var(--surface-2); }
+.chip--product { color: var(--text); transition: border-color .18s ease, background .18s ease; }
+.chip--product img { width: 16px; height: 16px; border-radius: 4px; object-fit: cover; }
+.chip--product:hover { background: var(--surface-2); border-color: var(--border-strong); }
 /* v4 dropped chip--core/--work/--ghost/--on with the bento and the chip cloud. */
 
 .btn--sm { padding: 10px 18px; font-size: 13px; font-family: var(--font-body); font-weight: 500; background: var(--surface-2); border-color: var(--border-strong); color: var(--text); }
@@ -416,6 +419,14 @@ img { max-width: 100%; height: auto; }
 .site-footer b::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
 @media (min-width: 768px) { .site-footer .container { padding-block: 34px; font-size: 12.5px; gap: 12px 32px; } }
 
+/* ---------- ledger filter ---------- */
+.filter { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 32px; }
+.filter button.chip { cursor: pointer; font-family: var(--font-mono); transition: background .18s ease, border-color .18s ease, color .18s ease; }
+.filter button.chip:hover { border-color: var(--border-strong); }
+.chip--active { background: var(--accent-tint); border-color: var(--accent-line); color: var(--accent); }
+.chip--active:hover { border-color: var(--accent-line); }
+.ledger__row[hidden] { display: none; }
+
 /* ---------- post ledger ----------
    Replaces the blog card grid. Reads like `git log --oneline`, scales past 20 posts where a
    3-up grid does not, and a single row still looks correct where one lonely card looks broken. */
@@ -464,15 +475,42 @@ img { max-width: 100%; height: auto; }
 .article__body pre { margin: 0; padding: 18px; border: 1px solid var(--border); border-radius: var(--r-lg); background: var(--surface); overflow-x: auto; }
 .article__body code { font-family: var(--font-mono); font-size: clamp(10.5px, 10px + 0.29vw, 13.5px); line-height: 1.8; color: var(--text-muted); }
 .article__body blockquote { margin: 0; padding: 2px 0 2px 20px; border-left: 2px solid var(--accent); font-size: clamp(1.0625rem, 1rem + 0.29vw, 1.1875rem); line-height: 1.62; color: var(--text); }
+.article__body figure { margin: 0; }
+.article__body figure img { width: 100%; display: block; border-radius: var(--r-lg); border: 1px solid var(--border); }
+.article__body figcaption { margin-top: 10px; font-family: var(--font-mono); font-size: 12px; letter-spacing: var(--track-mono); color: var(--text-dim); text-align: center; }
+.article__layout { display: flex; flex-direction: column; gap: 40px; }
+.related { margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--border); }
+
+@media (min-width: 1024px) {
+  .article__layout { flex-direction: row; justify-content: center; align-items: flex-start; gap: 56px; }
+  .article__inner { flex: 0 0 760px; margin-inline: 0; }
+  .article__sidebar {
+    flex: 0 0 260px; position: sticky; top: 112px;
+    padding: 22px; border: 1px solid var(--border); border-radius: var(--r-lg); background: var(--surface);
+  }
+  .article__sidebar .related { margin-top: 0; padding-top: 0; border-top: 0; }
+  .article__sidebar .section__eyebrow { margin-bottom: 16px; }
+  .article__sidebar .ledger__row {
+    grid-template-columns: 1fr; gap: 6px; padding-block: 14px;
+    border-top: 1px solid var(--border);
+  }
+  .article__sidebar .ledger__row:first-child { border-top: 0; padding-top: 0; }
+  .article__sidebar .ledger__row:last-child { border-bottom: 0; }
+  .article__sidebar .ledger__title { grid-column: 1; font-size: 0.9375rem; line-height: 1.45; }
+  .article__sidebar a.ledger__row:hover .ledger__title { color: var(--accent); }
+  .article__sidebar .ledger__read { text-align: left; }
+  .article__sidebar .ledger__tag, .article__sidebar .ledger__arrow { display: none; }
+}
 .article__foot { margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 16px; }
 .article__foot span { display: block; font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 1.2px; color: var(--text-muted); }
 .article__foot strong { display: block; margin-top: 6px; font-family: var(--font-head); font-size: 16px; letter-spacing: -0.02em; color: var(--text); }
+.article__foot .bio { margin-top: 8px; max-width: 42ch; font-size: 13.5px; line-height: 1.6; color: var(--text-muted); }
 .article__foot .btn--sm { justify-content: center; }
 
 @media (min-width: 768px) {
   .article__body blockquote { padding-left: 26px; }
-  .article__foot { flex-direction: row; align-items: center; justify-content: space-between; }
-  .article__foot .btn--sm { justify-content: flex-start; }
+  .article__foot { flex-direction: row; align-items: flex-start; justify-content: space-between; }
+  .article__foot .btn--sm { justify-content: flex-start; flex-shrink: 0; }
 }
 
 /* ---------- reveal ----------

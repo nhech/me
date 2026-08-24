@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Part 5: what is FPlayZone, and what's actually inside it? — Trịnh Duy Long</title>
+<meta name="description" content="Twelve of a court's sixteen open hours were making the owner nothing. The partner system was built to answer that one number.">
+<meta name="keywords" content="FPlayZone, phần mềm quản lý sân thể thao, dashboard cho chủ sân, quản lý đặt sân">
+<meta property="article:section" content="FPlayZone">
+<meta property="article:tag" content="FPlayZone">
+<meta property="article:tag" content="phần mềm quản lý sân thể thao">
+<meta property="article:tag" content="dashboard cho chủ sân">
+<meta property="article:tag" content="quản lý đặt sân">
+<link rel="canonical" href="https://longtd.me/en/blog/fplayzone-5-partner-system.html">
+<link rel="alternate" hreflang="vi" href="https://longtd.me/blog/fplayzone-5-partner-system.html">
+<link rel="alternate" hreflang="en" href="https://longtd.me/en/blog/fplayzone-5-partner-system.html">
+<link rel="alternate" hreflang="x-default" href="https://longtd.me/blog/fplayzone-5-partner-system.html">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://longtd.me/en/blog/fplayzone-5-partner-system.html">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Part 5: what is FPlayZone, and what's actually inside it?">
+<meta property="og:site_name" content="longtd.me">
+<meta property="og:description" content="Twelve of a court's sixteen open hours were making the owner nothing. The partner system was built to answer that one number.">
+<meta property="og:image" content="https://longtd.me/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="longtd.me — I build reliable backend systems. Trịnh Duy Long, Backend Engineer.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://longtd.me/og.png">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="preload" href="/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/geist-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","headline":"Part 5: what is FPlayZone, and what's actually inside it?","author":{"@type":"Person","name":"Trịnh Duy Long","url":"https://longtd.me"},"publisher":{"@type":"Person","name":"Trịnh Duy Long"},"keywords":"FPlayZone, phần mềm quản lý sân thể thao, dashboard cho chủ sân, quản lý đặt sân","mainEntityOfPage":"https://longtd.me/blog/fplayzone-5-partner-system.html"}
+</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-GPVBMXMHC7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-GPVBMXMHC7');
+</script>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<g id="i-left" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></g>
+<g id="i-right" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></g>
+<g id="i-menu" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></g>
+</defs></svg>
+
+<header class="site-header">
+  <div class="container">
+    <nav class="nav" aria-label="Primary">
+      <a class="brand" href="/en/">longtd.me</a>
+      <div class="nav__links">
+        <a href="/en/#work">Work</a>
+        <a href="/en/#about">About</a>
+        <a href="/en/blog.html" aria-current="page">Notes</a>
+        <a href="/en/#contact">Contact</a>
+      </div>
+      <div class="nav__end">
+        <div class="lang"><a class="lang__opt" href="/blog/fplayzone-5-partner-system.html" hreflang="vi">VI</a><a class="lang__opt" href="/en/blog/fplayzone-5-partner-system.html" hreflang="en" aria-current="page">EN</a></div>
+        <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu">
+          <span class="visually-hidden">Menu</span>
+          <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-menu"/></svg>
+        </button>
+      </div>
+    </nav>
+    <div class="nav__sheet" id="menu">
+      <a href="/en/#work">Work</a><a href="/en/#about">About</a><a href="/en/blog.html">Notes</a><a href="/en/#contact">Contact</a>
+    </div>
+  </div>
+</header>
+
+<main class="article">
+  <div class="container article__layout">
+    <article class="article__inner">
+
+      <a class="back" href="/en/blog.html"><svg width="14" height="14" viewBox="0 0 24 24"><use href="#i-left"/></svg> <span>Back to blog</span></a>
+
+      <p class="article__tag"><a class="chip chip--accent chip--product" href="https://fplayzone.com" target="_blank" rel="noopener"><img src="/img/logo-fplayzone.png" alt="" width="16" height="16"> FPlayZone</a></p>
+      <h1>Part 5: what is FPlayZone, and what's actually inside it?</h1>
+      <p class="article__meta"><time datetime="2026-08-15">2026-08-15</time><i></i><span>9 MIN READ</span><i></i><span>TRỊNH DUY LONG</span></p>
+
+      <hr class="article__rule">
+
+      <div class="article__body">
+        <p class="lead">The partner system didn't start as a dashboard. It started as an answer to one number: twelve of a court's sixteen open hours were making the owner nothing.</p>
+
+        <p>A badminton court open sixteen hours a day is really only busy for about four of them — the couple of hours right after office hours end. The other twelve still cost electricity, staff, and rent whether anyone shows up or not. The fix isn't attracting more players in general. It's making the demand that already exists at 11am or 2pm — office workers on a long lunch, students between classes — actually visible, and priced so it's worth showing up for.</p>
+
+        <h2>Pricing that follows the clock</h2>
+        <p>That's what the pricing screen is actually for — not a settings page, a lever. An owner sets a lower rate for the dead hours and a premium for peak, by the hour and by the day of the week, and the search results downstream respect it immediately. A court that used to just sit empty at noon can now undercut peak pricing enough to be worth a lunch-break game.</p>
+
+        <figure>
+          <img src="/img/fplayzone-pricing.jpg" width="1600" height="1000" loading="lazy" alt="FPlayZone Partner Console pricing matrix showing hourly rates by weekday, with peak and off-peak bands">
+          <figcaption>The pricing matrix — the direct answer to twelve empty hours a day.</figcaption>
+        </figure>
+
+        <h2>One schedule, not three</h2>
+        <p>Once I'd heard the two-groups-one-slot story enough times, the fix was less about better software and more about removing ambiguity: every staff member gets their own login instead of one shared password, so a booking that lands on the schedule has a name attached to it, not just a timestamp. When something goes wrong, there's someone to ask instead of a shrug.</p>
+
+        <h2>What owners actually check</h2>
+        <p>Past scheduling and pricing, the rest of the partner system is smaller than it might sound: staff permissions, equipment and store inventory, a payments view that reconciles cash against bank transfer, and reports an owner can export instead of screenshot. None of it is exotic. All of it is the specific thing that used to live in a notebook.</p>
+      </div>
+
+      <div class="article__foot">
+        <div>
+          <span>WRITTEN BY</span>
+          <strong>Trịnh Duy Long</strong>
+          <p class="bio">I'm Long — you can call me Leo. I'm a backend engineer based in Vietnam, building systems for wallets, payments, and AI products — and, mostly on my own, FPlayZone.</p>
+        </div>
+        <a class="btn--sm" href="/en/blog.html"><svg width="15" height="15" viewBox="0 0 24 24"><use href="#i-left"/></svg> <span>All posts</span></a>
+      </div>
+
+    </article>
+    <aside class="article__sidebar">
+      <div class="related">
+        <p class="section__eyebrow">RELATED</p>
+        <div class="ledger">
+          <a class="ledger__row" href="/en/blog/fplayzone-1-idea.html">
+            <span class="ledger__title">Part 1: FPlayZone started from something that annoyed me, just a regular badminton player</span>
+            <span class="ledger__tag">FPlayZone</span>
+            <span class="ledger__read">10 min</span>
+            <svg class="ledger__arrow" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-right"/></svg>
+          </a>
+          <a class="ledger__row" href="/en/blog/fplayzone-7-partner-outreach.html">
+            <span class="ledger__title">Part 7: how do you even go find venue owners? brutally hard for a developer who's only ever sat behind a keyboard</span>
+            <span class="ledger__tag">FPlayZone</span>
+            <span class="ledger__read">8 min</span>
+            <svg class="ledger__arrow" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-right"/></svg>
+          </a>
+          <a class="ledger__row" href="/en/blog/fplayzone-4-launch.html">
+            <span class="ledger__title">Part 4: after everything, I actually made it happen</span>
+            <span class="ledger__tag">FPlayZone</span>
+            <span class="ledger__read">9 min</span>
+            <svg class="ledger__arrow" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-right"/></svg>
+          </a>
+        </div>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container"><span>© Long Trinh</span><b>BUILD a097307 · 63 kB</b></div>
+</footer>
+
+<script src="/script.js" defer></script>
+</body>
+</html>

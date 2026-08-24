@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-vi="Phần 2: với một thằng chỉ quen code backend, không có mắt thẩm mỹ, thiết kế UI/UX là một cực hình — Trịnh Duy Long">Part 2: for a guy who only knows backend code and has zero design eye, UI/UX was pure torture — Trịnh Duy Long</title>
+<meta name="description" content="A backend engineer's first pass at UI is not a design system, it's a placeholder that ships anyway. The stretch I spent stuck on that." data-vi-content="Bản UI đầu tiên của một kỹ sư backend không phải là một design system, mà là một bản tạm vẫn cứ ra mắt. Quãng thời gian tôi kẹt ở đó.">
+<meta name="keywords" content="FPlayZone, thiết kế UI cho developer, xây sản phẩm không có designer, solo founder">
+<meta property="article:section" content="FPlayZone">
+<meta property="article:tag" content="FPlayZone">
+<meta property="article:tag" content="thiết kế UI cho developer">
+<meta property="article:tag" content="xây sản phẩm không có designer">
+<meta property="article:tag" content="solo founder">
+<link rel="canonical" href="https://longtd.me/blog/fplayzone-2-design.html">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://longtd.me/blog/fplayzone-2-design.html">
+<meta property="og:title" content="Part 2: for a guy who only knows backend code and has zero design eye, UI/UX was pure torture" data-vi-content="Phần 2: với một thằng chỉ quen code backend, không có mắt thẩm mỹ, thiết kế UI/UX là một cực hình">
+<meta property="og:site_name" content="longtd.me">
+<meta property="og:description" content="A backend engineer's first pass at UI is not a design system, it's a placeholder that ships anyway. The stretch I spent stuck on that." data-vi-content="Bản UI đầu tiên của một kỹ sư backend không phải là một design system, mà là một bản tạm vẫn cứ ra mắt. Quãng thời gian tôi kẹt ở đó.">
+<meta property="og:image" content="https://longtd.me/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="longtd.me — I build reliable backend systems. Trịnh Duy Long, Backend Engineer." data-vi-content="longtd.me — Tôi xây những hệ thống backend đáng tin cậy. Trịnh Duy Long, Kỹ sư Backend.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://longtd.me/og.png">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="preload" href="/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/geist-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","headline":"Part 2: for a guy who only knows backend code and has zero design eye, UI/UX was pure torture","author":{"@type":"Person","name":"Trịnh Duy Long","url":"https://longtd.me"},"publisher":{"@type":"Person","name":"Trịnh Duy Long"},"keywords":"FPlayZone, thiết kế UI cho developer, xây sản phẩm không có designer, solo founder","mainEntityOfPage":"https://longtd.me/blog/fplayzone-2-design.html"}
+</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-GPVBMXMHC7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-GPVBMXMHC7');
+</script>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<g id="i-left" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></g>
+<g id="i-right" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></g>
+<g id="i-menu" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></g>
+</defs></svg>
+
+<header class="site-header">
+  <div class="container">
+    <nav class="nav" aria-label="Primary">
+      <a class="brand" href="/">longtd.me</a>
+      <div class="nav__links">
+        <a href="/#work" data-vi="Dự án">Work</a>
+        <a href="/#about" data-vi="Giới thiệu">About</a>
+        <a href="/blog.html" aria-current="page" data-vi="Blog">Notes</a>
+        <a href="/#contact" data-vi="Liên hệ">Contact</a>
+      </div>
+      <div class="nav__end">
+        <div class="lang" data-lang-switch></div>
+        <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu">
+          <span class="visually-hidden">Menu</span>
+          <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-menu"/></svg>
+        </button>
+      </div>
+    </nav>
+    <div class="nav__sheet" id="menu">
+      <a href="/#work" data-vi="Dự án">Work</a><a href="/#about" data-vi="Giới thiệu">About</a><a href="/blog.html" data-vi="Blog">Notes</a><a href="/#contact" data-vi="Liên hệ">Contact</a>
+    </div>
+  </div>
+</header>
+
+<main class="article">
+  <div class="container article__layout">
+    <article class="article__inner">
+
+      <a class="back" href="/blog.html"><svg width="14" height="14" viewBox="0 0 24 24"><use href="#i-left"/></svg> <span data-vi="Về trang blog">Back to blog</span></a>
+
+      <p class="article__tag"><a class="chip chip--accent chip--product" href="https://fplayzone.com" target="_blank" rel="noopener"><img src="/img/logo-fplayzone.png" alt="" width="16" height="16"> FPlayZone</a></p>
+      <h1 data-vi="Phần 2: với một thằng chỉ quen code backend, không có mắt thẩm mỹ, thiết kế UI/UX là một cực hình">Part 2: for a guy who only knows backend code and has zero design eye, UI/UX was pure torture</h1>
+      <p class="article__meta"><time datetime="2026-08-09">2026-08-09</time><i></i><span data-vi="ĐỌC 10 PHÚT">10 MIN READ</span><i></i><span>TRỊNH DUY LONG</span></p>
+
+      <hr class="article__rule">
+
+      <div class="article__body">
+        <p class="lead" data-vi="Thiết kế một database schema thì tôi làm trong lúc ngủ cũng được. Nhưng một màn hình mà một người lạ phải tin tưởng để bỏ tiền vào, tôi thì không. Khoảng trống đó mới là thứ chiếm gần hết năm đầu tiên.">I can design a database schema in my sleep. A screen a stranger has to trust with their money, I could not. That gap is what most of the first year actually was.</p>
+
+        <p data-vi="Bản năng của bất kỳ ai theo backend cả sự nghiệp là bắt đầu ở chỗ an toàn. Tôi cũng vậy: làm domain trước — venue, sân, booking, thanh toán, hình hài dữ liệu trước khi có hình hài của bất cứ thứ gì một người thật sẽ nhìn vào. Phần đó đi nhanh, vì đó là phần tôi từng làm một phiên bản của nó ở mọi công ty mình từng làm, và nó cho tôi một cảm giác tự tin sai lầm rằng phần khó nhất đã xong.">The instinct of anyone who's spent a career on backend is to start where it's safe. So I did: the domain first — venues, courts, bookings, payments, the shape of the data before the shape of anything a person would actually look at. That part moved fast, because it's the part I'd already done a version of at every job I'd had, and it gave me a false sense that the hard part was behind me.</p>
+
+        <h2 data-vi="Bức tường thiết kế">The design wall</h2>
+        <p data-vi="Rồi đến bức tường mà kỹ sư backend nào cũng chạm phải: một màn hình mà người khác phải nhìn vào. Tôi không có nền tảng thiết kế và cũng không có ngân sách thuê designer, nên bản đầu tiên của partner dashboard đúng như những gì bạn hình dung từ tổ hợp đó — chạy được, xấu, và vẫn cứ ra mắt, kèm một flag bật lên để giả dữ liệu phía sau cho nó trông có sự sống trước khi backend thật tồn tại.">Then came the wall every backend engineer eventually hits: a screen someone else has to look at. I had no design background and no budget for a designer, so the first version of the partner dashboard was exactly what you'd expect from that combination — functional, ugly, and shipped anyway, with a flag turned on to fake the data behind it so at least it looked alive before the real backend existed.</p>
+
+        <p data-vi="Cái flag đó không phải mẹo vặt, nó là lựa chọn có tính toán: nếu chờ backend và giao diện cùng hoàn thiện một lúc, cả hai sẽ mãi ở trạng thái 0% cùng lúc, và không có gì để nhìn vào mà đánh giá. Có dữ liệu giả nghĩa là có một thứ bấm được ngay từ ngày đầu — dù xấu — và xấu thì vẫn còn hơn không có gì để phán đoán xem hướng đi có đúng không.">The flag wasn't a shortcut, it was a calculated choice: if I waited for the backend and the interface to both be finished at once, they'd both sit at 0% forever, with nothing to look at and judge. Fake data meant there was something clickable from day one — ugly, but ugly still beats having nothing to judge direction against.</p>
+
+        <p data-vi="Phần khó thật sự không phải là code. Đó là hàng giờ nhìn chằm chằm vào khoảng cách giữa các thành phần, đổi màu qua lại giữa vài phương án không ai trong số đó thấy đúng, mở rồi đóng cả chục app mẫu chỉ để nhận ra bản của mình vẫn giống một template miễn phí bất kỳ. Không có ai để hỏi 'cái này ổn chưa'. Không có ai để nói 'quá nhiều thứ trên một màn hình rồi đấy'. Chỉ có tôi, tự đối chiếu bài làm của mình với chính mình, hết lần này đến lần khác.">The actual hard part wasn't code. It was hours spent staring at the gap between two elements, flipping between color options that all felt equally wrong, opening and closing a dozen reference apps only to realize my version still looked like any free template. There was no one to ask "is this okay yet." No one to say "that's too much on one screen." Just me, checking my own work against myself, over and over.</p>
+
+        <p data-vi="Đây là phần của năm đó không hiện ra thành commit. Làm lại cùng một màn hình lần thứ tư không phải là sửa bug, đó là gu thẩm mỹ — và gu thẩm mỹ chậm hình thành khi bạn tự đối chiếu bài làm của mình với không gì cả. 'Câu query này đúng không' thì có đáp án. 'Cái này có trông giống thứ một người lạ dám tin tưởng để đặt sân không' thì không, nhất là khi bạn vừa là kỹ sư duy nhất vừa là người review duy nhất.">This is the part of the year that doesn't show up as commits. Redoing the same screen for the fourth time isn't a bug fix, it's taste — and taste is slow to build when you're checking your own work against nothing. "Is this query correct" has an answer. "Does this look like something a stranger would trust with their booking" does not, not when you're both the only engineer and the only reviewer.</p>
+
+        <p data-vi="Một phần trong đó tôi có thể bù lại bằng công sức. Phần còn lại giống như hoàn toàn không có con mắt cho việc này — kiểu mà bạn nhìn hai phiên bản của cùng một màn hình và thực sự không phân biệt được cái nào tốt hơn, vì cái phần trong bạn lẽ ra phải có ý kiến thì lại chưa hề tồn tại.">Some of that I could work around with effort. The rest was something closer to not having the eye for it at all — the kind of thing where you can stare at two versions of the same screen and genuinely not be able to tell which one is better, because the part of you that's supposed to have an opinion just isn't there yet.</p>
+
+        <h2 data-vi="Sáu tháng dừng lại">Six months, stopped</h2>
+        <p data-vi="Nó lên đến đỉnh điểm vào khoảng lúc logic domain — venue, booking, staff, payout — đã ổn. Tôi mở những gì mình đã làm cho phần màn hình lên và nhìn nó một cách nghiêm túc, không phải trong lúc đang build mà như thể lần đầu tiên nhìn thấy nó. Nó không trông giống một sản phẩm. Nó trông đúng như bản chất của nó: một phỏng đoán về sản phẩm của một kỹ sư backend. Tôi dừng lại sáu tháng.">It came to a head around the time the domain logic — venues, bookings, staff, payouts — was solid. I opened what I'd built for the screens and looked at it properly, not while building it but as if I were seeing it for the first time. It didn't look like a product. It looked like what it was: a backend engineer's guess at a product. I stopped for six months.</p>
+
+        <p data-vi="Không phải một hai tháng chậm lại. Một sự dừng hẳn — không commit, không thức khuya, không gì cả. Đó là điều hơi khó chịu khi thừa nhận trong một series về việc ra mắt sản phẩm, nhưng nó cũng là sự thật, và chính nó là phần khiến điều xảy ra sau đó đáng để kể.">Not a slow month or two. A full stop — no commits, no late nights, nothing. It's an uncomfortable thing to admit in the middle of a series about shipping, but it's also true, and it's the part that makes what happened next worth telling.</p>
+
+        <p data-vi="Đó là phần thay đổi, và thay đổi nhanh hơn tôi tưởng.">That's the part that changed, and it changed faster than I expected.</p>
+      </div>
+
+      <div class="article__foot">
+        <div>
+          <span data-vi="NGƯỜI VIẾT">WRITTEN BY</span>
+          <strong>Trịnh Duy Long</strong>
+          <p class="bio" data-vi="Mình là Long — bạn cứ gọi mình là Leo cũng được. Mình là kỹ sư backend sống ở Việt Nam, xây các hệ thống cho ví điện tử, thanh toán và sản phẩm AI — và, phần lớn một mình, cả FPlayZone.">I'm Long — you can call me Leo. I'm a backend engineer based in Vietnam, building systems for wallets, payments, and AI products — and, mostly on my own, FPlayZone.</p>
+        </div>
+        <a class="btn--sm" href="/blog.html"><svg width="15" height="15" viewBox="0 0 24 24"><use href="#i-left"/></svg> <span data-vi="Tất cả bài viết">All posts</span></a>
+      </div>
+
+    </article>
+    <aside class="article__sidebar">
+      <div class="related">
+        <p class="section__eyebrow" data-vi="LIÊN QUAN">RELATED</p>
+        <div class="ledger">
+          <a class="ledger__row" href="/blog/fplayzone-6-player-app.html">
+            <span class="ledger__title" data-vi="Phần 6: câu chuyện của một người chơi thể thao, và những gì tôi muốn app này làm được cho họ">Part 6: the story of a sports player, and what I wanted this app to actually do for them</span>
+            <span class="ledger__tag">FPlayZone</span>
+            <span class="ledger__read" data-vi="9 phút">9 min</span>
+            <svg class="ledger__arrow" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-right"/></svg>
+          </a>
+          <a class="ledger__row" href="/blog/fplayzone-3-ai.html">
+            <span class="ledger__title" data-vi="Phần 3: cảm giác thất bại khi nhìn lại thứ mình làm, và sáu tháng tôi bỏ dở dự án">Part 3: the feeling of failure looking at what I'd built, and the six months I walked away from it</span>
+            <span class="ledger__tag">FPlayZone</span>
+            <span class="ledger__read" data-vi="10 phút">10 min</span>
+            <svg class="ledger__arrow" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-right"/></svg>
+          </a>
+          <a class="ledger__row" href="/blog/fplayzone-5-partner-system.html">
+            <span class="ledger__title" data-vi="Phần 5: FPlayZone là gì, và nó thực sự có những gì bên trong?">Part 5: what is FPlayZone, and what's actually inside it?</span>
+            <span class="ledger__tag">FPlayZone</span>
+            <span class="ledger__read" data-vi="9 phút">9 min</span>
+            <svg class="ledger__arrow" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-right"/></svg>
+          </a>
+        </div>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container"><span>© Long Trinh</span><b>BUILD a3f19c2 · 2026-08-06</b></div>
+</footer>
+
+<script src="/script.js" defer></script>
+</body>
+</html>

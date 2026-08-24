@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phần 5: FPlayZone là gì, và nó thực sự có những gì bên trong? — Trịnh Duy Long</title>
+<meta name="description" content="Mười hai trong mười sáu tiếng sân mở cửa không mang lại đồng nào cho chủ sân. Hệ thống chủ sân được xây ra để trả lời đúng con số đó.">
+<meta name="keywords" content="FPlayZone, phần mềm quản lý sân thể thao, dashboard cho chủ sân, quản lý đặt sân">
+<meta property="article:section" content="FPlayZone">
+<meta property="article:tag" content="FPlayZone">
+<meta property="article:tag" content="phần mềm quản lý sân thể thao">
+<meta property="article:tag" content="dashboard cho chủ sân">
+<meta property="article:tag" content="quản lý đặt sân">
+<link rel="canonical" href="https://longtd.me/blog/fplayzone-5-partner-system.html">
+<link rel="alternate" hreflang="vi" href="https://longtd.me/blog/fplayzone-5-partner-system.html">
+<link rel="alternate" hreflang="en" href="https://longtd.me/en/blog/fplayzone-5-partner-system.html">
+<link rel="alternate" hreflang="x-default" href="https://longtd.me/blog/fplayzone-5-partner-system.html">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://longtd.me/blog/fplayzone-5-partner-system.html">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="Phần 5: FPlayZone là gì, và nó thực sự có những gì bên trong?">
+<meta property="og:site_name" content="longtd.me">
+<meta property="og:description" content="Mười hai trong mười sáu tiếng sân mở cửa không mang lại đồng nào cho chủ sân. Hệ thống chủ sân được xây ra để trả lời đúng con số đó.">
+<meta property="og:image" content="https://longtd.me/og-vi.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="longtd.me — Tôi xây những hệ thống backend đáng tin cậy. Trịnh Duy Long, Kỹ sư Backend.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://longtd.me/og-vi.png">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="preload" href="/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/geist-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","headline":"Part 5: what is FPlayZone, and what's actually inside it?","author":{"@type":"Person","name":"Trịnh Duy Long","url":"https://longtd.me"},"publisher":{"@type":"Person","name":"Trịnh Duy Long"},"keywords":"FPlayZone, phần mềm quản lý sân thể thao, dashboard cho chủ sân, quản lý đặt sân","mainEntityOfPage":"https://longtd.me/blog/fplayzone-5-partner-system.html"}
+</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-GPVBMXMHC7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-GPVBMXMHC7');
+</script>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<g id="i-left" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></g>
+<g id="i-right" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></g>
+<g id="i-menu" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></g>
+</defs></svg>
+
+<header class="site-header">
+  <div class="container">
+    <nav class="nav" aria-label="Primary">
+      <a class="brand" href="/">longtd.me</a>
+      <div class="nav__links">
+        <a href="/#work">Dự án</a>
+        <a href="/#about">Giới thiệu</a>
+        <a href="/blog.html" aria-current="page">Blog</a>
+        <a href="/#contact">Liên hệ</a>
+      </div>
+      <div class="nav__end">
+        <div class="lang"><a class="lang__opt" href="/blog/fplayzone-5-partner-system.html" hreflang="vi" aria-current="page">VI</a><a class="lang__opt" href="/en/blog/fplayzone-5-partner-system.html" hreflang="en">EN</a></div>
+        <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu">
+          <span class="visually-hidden">Menu</span>
+          <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-menu"/></svg>
+        </button>
+      </div>
+    </nav>
+    <div class="nav__sheet" id="menu">
+      <a href="/#work">Dự án</a><a href="/#about">Giới thiệu</a><a href="/blog.html">Blog</a><a href="/#contact">Liên hệ</a>
+    </div>
+  </div>
+</header>
+
+<main class="article">
+  <div class="container article__layout">
+    <article class="article__inner">
+
+      <a class="back" href="/blog.html"><svg width="14" height="14" viewBox="0 0 24 24"><use href="#i-left"/></svg> <span>Về trang blog</span></a>
+
+      <p class="article__tag"><a class="chip chip--accent chip--product" href="https://fplayzone.com" target="_blank" rel="noopener"><img src="/img/logo-fplayzone.png" alt="" width="16" height="16"> FPlayZone</a></p>
+      <h1>Phần 5: FPlayZone là gì, và nó thực sự có những gì bên trong?</h1>
+      <p class="article__meta"><time datetime="2026-08-15">2026-08-15</time><i></i><span>ĐỌC 9 PHÚT</span><i></i><span>TRỊNH DUY LONG</span></p>
+
+      <hr class="article__rule">
+
+      <div class="article__body">
+        <p class="lead">Hệ thống cho chủ sân không bắt đầu từ một dashboard. Nó bắt đầu từ một con số: mười hai trong mười sáu tiếng sân mở cửa không mang lại đồng nào cho chủ sân.</p>
+
+        <p>Một sân cầu lông mở mười sáu tiếng một ngày thực ra chỉ đông khách khoảng bốn tiếng — vài giờ ngay sau khi tan tầm. Mười hai tiếng còn lại vẫn tốn tiền điện, tiền nhân viên, tiền mặt bằng dù có khách hay không. Cách giải không phải là kéo thêm người chơi nói chung. Nó là làm cho nhu cầu vốn đã tồn tại lúc 11 giờ sáng hay 2 giờ chiều — dân văn phòng nghỉ trưa dài, sinh viên giữa hai ca học — thực sự hiện ra được, và có giá đủ hấp dẫn để họ ra sân.</p>
+
+        <h2>Giá đi theo đồng hồ</h2>
+        <p>Đó là lý do màn hình giá thực sự tồn tại — không phải một trang cài đặt, mà là một cái cần gạt. Chủ sân đặt giá thấp hơn cho khung giờ chết và giá cao hơn cho giờ vàng, theo từng giờ và từng ngày trong tuần, rồi kết quả tìm kiếm phía người chơi tôn trọng điều đó ngay lập tức. Một sân từng chỉ nằm không lúc giữa trưa giờ có thể hạ giá đủ thấp để đáng để ai đó tranh thủ giờ nghỉ ra chơi.</p>
+
+        <figure>
+          <img src="/img/fplayzone-pricing.jpg" width="1600" height="1000" loading="lazy" alt="FPlayZone Partner Console pricing matrix showing hourly rates by weekday, with peak and off-peak bands">
+          <figcaption>Ma trận giá — câu trả lời trực tiếp cho mười hai tiếng trống mỗi ngày.</figcaption>
+        </figure>
+
+        <h2>Một lịch, không phải ba</h2>
+        <p>Sau khi nghe câu chuyện hai nhóm tranh nhau một sân đủ nhiều lần, cách sửa không nằm ở phần mềm xịn hơn mà ở việc xoá bỏ sự mập mờ: mỗi nhân viên có một tài khoản đăng nhập riêng thay vì dùng chung một mật khẩu, để mỗi đơn đặt sân hiện trên lịch đều gắn với một cái tên, không chỉ một mốc thời gian. Khi có gì sai, có người để hỏi thay vì chỉ nhận được cái nhún vai.</p>
+
+        <h2>Cái chủ sân thực sự nhìn vào</h2>
+        <p>Ngoài lịch và giá, phần còn lại của hệ thống chủ sân nhỏ hơn nghe có vẻ vậy: phân quyền nhân viên, tồn kho dụng cụ và cửa hàng, một màn hình thanh toán đối soát tiền mặt với chuyển khoản, và báo cáo mà chủ sân xuất ra được thay vì phải chụp màn hình. Không có gì lạ lẫm cả. Tất cả đều là những thứ cụ thể từng nằm trong một cuốn sổ tay.</p>
+      </div>
+
+      <div class="article__foot">
+        <div>
+          <span>NGƯỜI VIẾT</span>
+          <strong>Trịnh Duy Long</strong>
+          <p class="bio">Mình là Long — bạn cứ gọi mình là Leo cũng được. Mình là kỹ sư backend sống ở Việt Nam, xây các hệ thống cho ví điện tử, thanh toán và sản phẩm AI — và, phần lớn một mình, cả FPlayZone.</p>
+        </div>
+        <a class="btn--sm" href="/blog.html"><svg width="15" height="15" viewBox="0 0 24 24"><use href="#i-left"/></svg> <span>Tất cả bài viết</span></a>
+      </div>
+
+    </article>
+    <aside class="article__sidebar">
+      <div class="related">
+        <p class="section__eyebrow">LIÊN QUAN</p>
+        <div class="ledger">
+          <a class="ledger__row" href="/blog/fplayzone-1-idea.html">
+            <span class="ledger__title">Phần 1: FPlayZone bắt đầu từ sự khó chịu của chính tôi, một người chơi cầu lông bình thường</span>
+            <span class="ledger__tag">FPlayZone</span>
+            <span class="ledger__read">10 phút</span>
+            <svg class="ledger__arrow" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-right"/></svg>
+          </a>
+          <a class="ledger__row" href="/blog/fplayzone-7-partner-outreach.html">
+            <span class="ledger__title">Phần 7: đi tìm chủ sân bằng cách nào? Chuyện cực kỳ khó với một developer chỉ quen ngồi code như tôi</span>
+            <span class="ledger__tag">FPlayZone</span>
+            <span class="ledger__read">8 phút</span>
+            <svg class="ledger__arrow" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-right"/></svg>
+          </a>
+          <a class="ledger__row" href="/blog/fplayzone-4-launch.html">
+            <span class="ledger__title">Phần 4: sau tất cả, tôi đã thực sự làm được nó rồi</span>
+            <span class="ledger__tag">FPlayZone</span>
+            <span class="ledger__read">9 phút</span>
+            <svg class="ledger__arrow" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-right"/></svg>
+          </a>
+        </div>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container"><span>© Long Trinh</span><b>BUILD a097307 · 63 kB</b></div>
+</footer>
+
+<script src="/script.js" defer></script>
+</body>
+</html>

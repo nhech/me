@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Part 3: the feeling of failure looking at what I'd built, and the six months I walked away from it — Trịnh Duy Long</title>
+<meta name="description" content="Design, ideas, and eventually the mobile app itself — the stretch where AI tools went from a nice-to-have to the reason a solo backend engineer could ship a real product.">
+<meta name="keywords" content="FPlayZone, Pencil design tool, AI thiết kế UI, AI coding agent">
+<meta property="article:section" content="FPlayZone">
+<meta property="article:tag" content="FPlayZone">
+<meta property="article:tag" content="Pencil design tool">
+<meta property="article:tag" content="AI thiết kế UI">
+<meta property="article:tag" content="AI coding agent">
+<link rel="canonical" href="https://longtd.me/en/blog/fplayzone-3-ai.html">
+<link rel="alternate" hreflang="vi" href="https://longtd.me/blog/fplayzone-3-ai.html">
+<link rel="alternate" hreflang="en" href="https://longtd.me/en/blog/fplayzone-3-ai.html">
+<link rel="alternate" hreflang="x-default" href="https://longtd.me/blog/fplayzone-3-ai.html">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://longtd.me/en/blog/fplayzone-3-ai.html">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Part 3: the feeling of failure looking at what I'd built, and the six months I walked away from it">
+<meta property="og:site_name" content="longtd.me">
+<meta property="og:description" content="Design, ideas, and eventually the mobile app itself — the stretch where AI tools went from a nice-to-have to the reason a solo backend engineer could ship a real product.">
+<meta property="og:image" content="https://longtd.me/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="longtd.me — I build reliable backend systems. Trịnh Duy Long, Backend Engineer.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://longtd.me/og.png">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="preload" href="/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/geist-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","headline":"Part 3: the feeling of failure looking at what I'd built, and the six months I walked away from it","author":{"@type":"Person","name":"Trịnh Duy Long","url":"https://longtd.me"},"publisher":{"@type":"Person","name":"Trịnh Duy Long"},"keywords":"FPlayZone, Pencil design tool, AI thiết kế UI, AI coding agent","mainEntityOfPage":"https://longtd.me/blog/fplayzone-3-ai.html"}
+</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-GPVBMXMHC7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-GPVBMXMHC7');
+</script>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<g id="i-left" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></g>
+<g id="i-right" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></g>
+<g id="i-menu" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></g>
+</defs></svg>
+
+<header class="site-header">
+  <div class="container">
+    <nav class="nav" aria-label="Primary">
+      <a class="brand" href="/en/">longtd.me</a>
+      <div class="nav__links">
+        <a href="/en/#work">Work</a>
+        <a href="/en/#about">About</a>
+        <a href="/en/blog.html" aria-current="page">Notes</a>
+        <a href="/en/#contact">Contact</a>
+      </div>
+      <div class="nav__end">
+        <div class="lang"><a class="lang__opt" href="/blog/fplayzone-3-ai.html" hreflang="vi">VI</a><a class="lang__opt" href="/en/blog/fplayzone-3-ai.html" hreflang="en" aria-current="page">EN</a></div>
+        <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu">
+          <span class="visually-hidden">Menu</span>
+          <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-menu"/></svg>
+        </button>
+      </div>
+    </nav>
+    <div class="nav__sheet" id="menu">
+      <a href="/en/#work">Work</a><a href="/en/#about">About</a><a href="/en/blog.html">Notes</a><a href="/en/#contact">Contact</a>
+    </div>
+  </div>
+</header>
+
+<main class="article">
+  <div class="container article__layout">
+    <article class="article__inner">
+
+      <a class="back" href="/en/blog.html"><svg width="14" height="14" viewBox="0 0 24 24"><use href="#i-left"/></svg> <span>Back to blog</span></a>
+
+      <p class="article__tag"><a class="chip chip--accent chip--product" href="https://fplayzone.com" target="_blank" rel="noopener"><img src="/img/logo-fplayzone.png" alt="" width="16" height="16"> FPlayZone</a></p>
+      <h1>Part 3: the feeling of failure looking at what I'd built, and the six months I walked away from it</h1>
+      <p class="article__meta"><time datetime="2026-08-10">2026-08-10</time><i></i><span>11 MIN READ</span><i></i><span>TRỊNH DUY LONG</span></p>
+
+      <hr class="article__rule">
+
+      <div class="article__body">
+        <p class="lead">The design wall from the last chapter didn't get solved by me getting better at design. It got solved by AI tools getting good enough that the design skill I was missing stopped being the bottleneck.</p>
+
+        <p>It started before any of that, with the idea itself. Working alone, there's no one across the table to argue with about what actually belongs in v1 — so a lot of the early scoping, the back-and-forth on what a court-booking app for badminton players actually needs versus what's just nice to have, happened talking it through with AI instead of a co-founder I didn't have.</p>
+
+        <p>A lot of those conversations were about narrowing scope, not expanding it. Build match-finding into the main app, or keep it as a separate feature for later? Build the venue-owner side first, or the player side first? The answer was almost always: cut something. There was no one next to me to say "just build both" and push me toward doing too much at once — but there was also no one to say "that's enough, stop." AI played both roles well enough that I wasn't arguing with myself alone in my own head.</p>
+
+        <h2>Then the design tools caught up</h2>
+        <p>What actually pulled me out of those six months was Pencil — a design tool built for exactly this, working with AI. I opened it more out of curiosity than hope, half-expecting another version of my own mediocre attempts. What came out instead were screens that actually looked like something — real hierarchy, real spacing, colors that worked together without me arguing with myself over each one. I remember sitting there looking at it longer than I needed to. That feeling is the whole reason the project restarted.</p>
+
+        <figure>
+          <img src="/img/fplayzone-venues.jpg" width="1600" height="1000" loading="lazy" alt="FPlayZone Partner Console venue list showing 11 venues and 50 courts with ratings and booking counts">
+          <figcaption>Eleven venues, fifty courts — what Pencil handed back the moment I tried again.</figcaption>
+        </figure>
+
+        <p>Instead of freehanding CSS and guessing at spacing, I ended up with an actual design file as a single source of truth — one spec, one set of tokens, and every screen built to match it exactly instead of approximately. That single change did more for how the product looked than a year of my own trial and error had.</p>
+
+        <p>The biggest difference in day-to-day work wasn't that screens looked prettier. It was that I no longer had to decide what "looks right" meant every single time I sat down. That decision only had to be made once, at the token level — what spacing, what type scale, what color goes with what — and every screen after that was just assembly against that one file. The taste problem, which had been slow and lonely to solve alone, quietly turned into a compliance problem against a spec that already existed — a much easier problem to have.</p>
+
+        <h2>Then the code caught up too</h2>
+        <p>The mobile app — two full experiences in one app, a player side and a venue-owner side, dozens of screens each — was the part I'd been avoiding the longest, because it was the most design work by far. Once an AI coding agent could take that design file and build each screen against it directly, I went through the whole app screen by screen, checking each one against the spec, in what ended up being the fastest stretch of the entire project — the part I'd expected to take months took about ten days.</p>
+
+        <figure>
+          <img src="/img/fplayzone-news.jpg" width="700" height="1517" loading="lazy" alt="FPlayZone news and stories screen built during the ten-day mobile build">
+          <figcaption>One of dozens of screens built and checked against the spec during those ten days.</figcaption>
+        </figure>
+
+        <p>Those ten days had their own rhythm, nothing like the year before them. Each screen went through three steps: built against the spec, I'd open it and check, then either sign off or point out what didn't match for a rebuild. Some days went through twenty screens that way. After a year where a week barely moved the needle a few percent, actually seeing progress every day — some hours, every hour — is what kept me going through all ten days without stopping.</p>
+
+        <p>None of this made the product decisions for me — I still had to catch the screens that technically matched the spec but didn't actually make sense, still had to decide what the app should do before anything could build it. What changed is that the part I was worst at stopped being the part that decided how long everything else took.</p>
+      </div>
+
+      <div class="article__foot">
+        <div>
+          <span>WRITTEN BY</span>
+          <strong>Trịnh Duy Long</strong>
+          <p class="bio">I'm Long — you can call me Leo. I'm a backend engineer based in Vietnam, building systems for wallets, payments, and AI products — and, mostly on my own, FPlayZone.</p>
+        </div>
+        <a class="btn--sm" href="/en/blog.html"><svg width="15" height="15" viewBox="0 0 24 24"><use href="#i-left"/></svg> <span>All posts</span></a>
+      </div>
+
+    </article>
+    <aside class="article__sidebar">
+      <div class="related">
+        <p class="section__eyebrow">RELATED</p>
+        <div class="ledger">
+          <a class="ledger__row" href="/en/blog/fplayzone-6-player-app.html">
+            <span class="ledger__title">Part 6: the story of a sports player, and what I wanted this app to actually do for them</span>
+            <span class="ledger__tag">FPlayZone</span>
+            <span class="ledger__read">9 min</span>
+            <svg class="ledger__arrow" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-right"/></svg>
+          </a>
+          <a class="ledger__row" href="/en/blog/fplayzone-2-design.html">
+            <span class="ledger__title">Part 2: for a guy who only knows backend code and has zero design eye, UI/UX was pure torture</span>
+            <span class="ledger__tag">FPlayZone</span>
+            <span class="ledger__read">9 min</span>
+            <svg class="ledger__arrow" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-right"/></svg>
+          </a>
+          <a class="ledger__row" href="/en/blog/fplayzone-5-partner-system.html">
+            <span class="ledger__title">Part 5: what is FPlayZone, and what's actually inside it?</span>
+            <span class="ledger__tag">FPlayZone</span>
+            <span class="ledger__read">9 min</span>
+            <svg class="ledger__arrow" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-right"/></svg>
+          </a>
+        </div>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container"><span>© Long Trinh</span><b>BUILD a097307 · 63 kB</b></div>
+</footer>
+
+<script src="/script.js" defer></script>
+</body>
+</html>

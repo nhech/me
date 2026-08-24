@@ -49,6 +49,16 @@ SOURCES = [
     "index.html",
     "blog.html",
     "blog/idempotency.html",
+    "blog/fplayzone-1-idea.html",
+    "blog/fplayzone-2-design.html",
+    "blog/fplayzone-3-ai.html",
+    "blog/fplayzone-4-launch.html",
+    "blog/fplayzone-5-partner-system.html",
+    "blog/fplayzone-6-player-app.html",
+    "blog/fplayzone-7-partner-outreach.html",
+    "blog/fplayzone-8-marketing.html",
+    "blog/fplayzone-9-reflection.html",
+    "blog/bepluataybac-intro.html",
     "styles.css",
     "script.js",
     "profile.json",
@@ -59,7 +69,7 @@ EXTRAS = ["CNAME", "cv.pdf", "og.png", "og-vi.png"]
 # copied whole. Fonts stay out of SOURCES on purpose: the stamp's kB is the gzipped weight of
 # the hand-written code, and woff2 is already compressed, so folding ~100 kB of font binary in
 # would turn a number that tracks what you wrote into one that never moves. Reported separately.
-ASSET_DIRS = ["fonts"]
+ASSET_DIRS = ["fonts", "img"]
 PAGES = [s for s in SOURCES if s.endswith(".html")]
 
 # vi is the default and sits at the root; en is nested. `alt` is what the switcher offers.
@@ -222,7 +232,7 @@ def main():
     built = [(p, lang) for p in PAGES for lang in LANGS]
 
     def stamp(size_kb=None):
-        text = f"BUILD {stamp_hash} · {stamp_date}"
+        text = f"BUILD {stamp_hash}"
         if size_kb is not None:
             text += f" · {size_kb} kB"
         for p, lang in built:

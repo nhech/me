@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phần 6: câu chuyện của một người chơi thể thao, và những gì tôi muốn app này làm được cho họ — Trịnh Duy Long</title>
+<meta name="description" content="Phần mệt nhất của một buổi chơi chưa bao giờ nằm ở hai tiếng trên sân. Nó nằm ở mấy ngày gom người trước đó — rồi phát hiện sân đã hết.">
+<meta name="keywords" content="FPlayZone, app đặt sân di động, trải nghiệm người dùng, UX app thể thao">
+<meta property="article:section" content="FPlayZone">
+<meta property="article:tag" content="FPlayZone">
+<meta property="article:tag" content="app đặt sân di động">
+<meta property="article:tag" content="trải nghiệm người dùng">
+<meta property="article:tag" content="UX app thể thao">
+<link rel="canonical" href="https://longtd.me/blog/fplayzone-6-player-app.html">
+<link rel="alternate" hreflang="vi" href="https://longtd.me/blog/fplayzone-6-player-app.html">
+<link rel="alternate" hreflang="en" href="https://longtd.me/en/blog/fplayzone-6-player-app.html">
+<link rel="alternate" hreflang="x-default" href="https://longtd.me/blog/fplayzone-6-player-app.html">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://longtd.me/blog/fplayzone-6-player-app.html">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="Phần 6: câu chuyện của một người chơi thể thao, và những gì tôi muốn app này làm được cho họ">
+<meta property="og:site_name" content="longtd.me">
+<meta property="og:description" content="Phần mệt nhất của một buổi chơi chưa bao giờ nằm ở hai tiếng trên sân. Nó nằm ở mấy ngày gom người trước đó — rồi phát hiện sân đã hết.">
+<meta property="og:image" content="https://longtd.me/og-vi.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="longtd.me — Tôi xây những hệ thống backend đáng tin cậy. Trịnh Duy Long, Kỹ sư Backend.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://longtd.me/og-vi.png">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="preload" href="/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/geist-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","headline":"Part 6: the story of a sports player, and what I wanted this app to actually do for them","author":{"@type":"Person","name":"Trịnh Duy Long","url":"https://longtd.me"},"publisher":{"@type":"Person","name":"Trịnh Duy Long"},"keywords":"FPlayZone, app đặt sân di động, trải nghiệm người dùng, UX app thể thao","mainEntityOfPage":"https://longtd.me/blog/fplayzone-6-player-app.html"}
+</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-GPVBMXMHC7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-GPVBMXMHC7');
+</script>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<g id="i-left" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></g>
+<g id="i-right" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></g>
+<g id="i-menu" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></g>
+</defs></svg>
+
+<header class="site-header">
+  <div class="container">
+    <nav class="nav" aria-label="Primary">
+      <a class="brand" href="/">longtd.me</a>
+      <div class="nav__links">
+        <a href="/#work">Dự án</a>
+        <a href="/#about">Giới thiệu</a>
+        <a href="/blog.html" aria-current="page">Blog</a>
+        <a href="/#contact">Liên hệ</a>
+      </div>
+      <div class="nav__end">
+        <div class="lang"><a class="lang__opt" href="/blog/fplayzone-6-player-app.html" hreflang="vi" aria-current="page">VI</a><a class="lang__opt" href="/en/blog/fplayzone-6-player-app.html" hreflang="en">EN</a></div>
+        <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu">
+          <span class="visually-hidden">Menu</span>
+          <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-menu"/></svg>
+        </button>
+      </div>
+    </nav>
+    <div class="nav__sheet" id="menu">
+      <a href="/#work">Dự án</a><a href="/#about">Giới thiệu</a><a href="/blog.html">Blog</a><a href="/#contact">Liên hệ</a>
+    </div>
+  </div>
+</header>
+
+<main class="article">
+  <div class="container article__layout">
+    <article class="article__inner">
+
+      <a class="back" href="/blog.html"><svg width="14" height="14" viewBox="0 0 24 24"><use href="#i-left"/></svg> <span>Về trang blog</span></a>
+
+      <p class="article__tag"><a class="chip chip--accent chip--product" href="https://fplayzone.com" target="_blank" rel="noopener"><img src="/img/logo-fplayzone.png" alt="" width="16" height="16"> FPlayZone</a></p>
+      <h1>Phần 6: câu chuyện của một người chơi thể thao, và những gì tôi muốn app này làm được cho họ</h1>
+      <p class="article__meta"><time datetime="2026-08-16">2026-08-16</time><i></i><span>ĐỌC 10 PHÚT</span><i></i><span>TRỊNH DUY LONG</span></p>
+
+      <hr class="article__rule">
+
+      <div class="article__body">
+        <p class="lead">Trước khi FPlayZone tồn tại, rủ được đúng nhóm bạn của mình ra sân còn mất thời gian hơn cả trận đấu. Nhắn group chat từ thứ Ba, tới thứ Năm gom được sáu người. Sát giờ hai người báo bận, còn bốn, huỷ sân.</p>
+
+        <p>Phần mệt nhất của một buổi chơi chưa bao giờ nằm ở hai tiếng trên sân. Nó nằm ở mấy ngày gom người trước đó — rồi gom xong mới biết sân gần nhà đã kín từ cả tuần trước. Điều dễ bỏ qua là cùng lúc đó, đâu đó gần mình, một nhóm bốn người khác cũng đang thiếu đúng một người cho tối thứ Sáu, và không nhóm nào biết nhóm kia tồn tại.</p>
+
+        <h2>Đặt trước, gom người sau</h2>
+        <p>App đảo ngược thứ tự cũ. Xem trước sân nào thực sự còn trống gần mình, đặt luôn, rồi hoặc lấp đầy bằng nhóm của mình hoặc mở những chỗ dư ra cho người chơi gần đó đang tìm đúng tối đó. Đếm đầu người trong group chat không còn là điều kiện tiên quyết để được chơi nữa.</p>
+
+        <figure>
+          <img src="/img/fplayzone-how-it-works.jpg" width="700" height="1517" loading="lazy" alt="FPlayZone player app 'How it works' screen: search, book, play in three steps">
+          <figcaption>Tìm, đặt, chơi — ba bước thay thế cho một group chat và một lời đoán mò.</figcaption>
+        </figure>
+
+        <h2>Niềm tin, ở đơn vị nhỏ nhất</h2>
+        <p>Thanh toán là một quyết định tôi chốt sớm và không xét lại: chuyển khoản qua mã QR, đúng cách hầu hết người Việt đã quen trả tiền cho mọi thứ khác, thay vì xây một tích hợp thanh toán thẻ mà chẳng ai yêu cầu. Nó kém ấn tượng hơn trên một danh sách tính năng, nhưng lại là thứ duy nhất không ai phải học cách dùng.</p>
+
+        <p>Ẩn dưới tất cả là một ràng buộc tôi cứ quay lại: mỗi lượt chạm thừa, mỗi màn hình cần giải thích, là một cơ hội để ai đó bỏ cuộc và quay về group chat. Nên tiêu chuẩn cho một màn hình không phải là 'nó có chạy không', mà là 'ai đó có dùng được mà không cần nghĩ không' — vì mục tiêu thật sự chưa bao giờ là lượt cài đặt hay lượt đặt sân. Nó là đưa được người ta ra sân để thực sự chơi.</p>
+
+        <p>Mọi thứ sau đó — ví, giải đấu, nhóm — đều xuất phát từ cùng một ý: cái sân chưa bao giờ là phần khó. Chơi với ai mới là phần khó.</p>
+      </div>
+
+      <div class="article__foot">
+        <div>
+          <span>NGƯỜI VIẾT</span>
+          <strong>Trịnh Duy Long</strong>
+          <p class="bio">Mình là Long — bạn cứ gọi mình là Leo cũng được. Mình là kỹ sư backend sống ở Việt Nam, xây các hệ thống cho ví điện tử, thanh toán và sản phẩm AI — và, phần lớn một mình, cả FPlayZone.</p>
+        </div>
+        <a class="btn--sm" href="/blog.html"><svg width="15" height="15" viewBox="0 0 24 24"><use href="#i-left"/></svg> <span>Tất cả bài viết</span></a>
+      </div>
+
+    </article>
+    <aside class="article__sidebar">
+      <div class="related">
+        <p class="section__eyebrow">LIÊN QUAN</p>
+        <div class="ledger">
+          <a class="ledger__row" href="/blog/fplayzone-1-idea.html">
+            <span class="ledger__title">Phần 1: FPlayZone bắt đầu từ sự khó chịu của chính tôi, một người chơi cầu lông bình thường</span>
+            <span class="ledger__tag">FPlayZone</span>
+            <span class="ledger__read">10 phút</span>
+            <svg class="ledger__arrow" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-right"/></svg>
+          </a>
+          <a class="ledger__row" href="/blog/fplayzone-3-ai.html">
+            <span class="ledger__title">Phần 3: cảm giác thất bại khi nhìn lại thứ mình làm, và sáu tháng tôi bỏ dở dự án</span>
+            <span class="ledger__tag">FPlayZone</span>
+            <span class="ledger__read">10 phút</span>
+            <svg class="ledger__arrow" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-right"/></svg>
+          </a>
+          <a class="ledger__row" href="/blog/fplayzone-4-launch.html">
+            <span class="ledger__title">Phần 4: sau tất cả, tôi đã thực sự làm được nó rồi</span>
+            <span class="ledger__tag">FPlayZone</span>
+            <span class="ledger__read">9 phút</span>
+            <svg class="ledger__arrow" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-right"/></svg>
+          </a>
+        </div>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container"><span>© Long Trinh</span><b>BUILD a097307 · 63 kB</b></div>
+</footer>
+
+<script src="/script.js" defer></script>
+</body>
+</html>
