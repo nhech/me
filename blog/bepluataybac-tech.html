@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-vi="bepluataybac.vn được dựng trong vài tuần như thế nào — Trịnh Duy Long">How bepluataybac.vn got built in a few weeks — Trịnh Duy Long</title>
+<meta name="description" content="This one is short, on purpose — the site is a few weeks old, not a year and a half like FPlayZone, and I'd rather say less than pad it out." data-vi-content="Bài này ngắn, có chủ đích — trang này mới vài tuần tuổi, không phải một năm rưỡi như FPlayZone, và tôi thà nói ít còn hơn kéo dài cho có.">
+<meta name="keywords" content="Bếp Lửa Tây Bắc, bepluataybac.vn, group-buy commerce, Next.js NestJS">
+<meta property="article:section" content="Bếp Lửa Tây Bắc">
+<meta property="article:tag" content="Bếp Lửa Tây Bắc">
+<meta property="article:tag" content="bepluataybac.vn">
+<meta property="article:tag" content="group-buy commerce">
+<meta property="article:tag" content="Next.js NestJS">
+<link rel="canonical" href="https://longtd.me/blog/bepluataybac-tech.html">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://longtd.me/blog/bepluataybac-tech.html">
+<meta property="og:title" content="How bepluataybac.vn got built in a few weeks" data-vi-content="bepluataybac.vn được dựng trong vài tuần như thế nào">
+<meta property="og:site_name" content="longtd.me">
+<meta property="og:description" content="This one is short, on purpose — the site is a few weeks old, not a year and a half like FPlayZone, and I'd rather say less than pad it out." data-vi-content="Bài này ngắn, có chủ đích — trang này mới vài tuần tuổi, không phải một năm rưỡi như FPlayZone, và tôi thà nói ít còn hơn kéo dài cho có.">
+<meta property="og:image" content="https://longtd.me/img/bep-tech.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="longtd.me — I build reliable backend systems. Trịnh Duy Long, Backend Engineer." data-vi-content="longtd.me — Tôi xây những hệ thống backend đáng tin cậy. Trịnh Duy Long, Kỹ sư Backend.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://longtd.me/img/bep-tech.jpg">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="preload" href="/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/geist-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","headline":"How bepluataybac.vn got built in a few weeks","author":{"@type":"Person","name":"Trịnh Duy Long","url":"https://longtd.me"},"publisher":{"@type":"Person","name":"Trịnh Duy Long"},"keywords":"Bếp Lửa Tây Bắc, bepluataybac.vn, group-buy commerce, Next.js NestJS","mainEntityOfPage":"https://longtd.me/blog/bepluataybac-tech.html"}
+</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-GPVBMXMHC7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-GPVBMXMHC7');
+</script>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<g id="i-left" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></g>
+<g id="i-right" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></g>
+<g id="i-menu" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></g>
+</defs></svg>
+
+<header class="site-header">
+  <div class="container">
+    <nav class="nav" aria-label="Primary">
+      <a class="brand" href="/">longtd.me</a>
+      <div class="nav__links">
+        <a href="/#work" data-vi="Dự án">Work</a>
+        <a href="/#about" data-vi="Giới thiệu">About</a>
+        <a href="/blog.html" aria-current="page" data-vi="Blog">Notes</a>
+        <a href="/#contact" data-vi="Liên hệ">Contact</a>
+      </div>
+      <div class="nav__end">
+        <div class="lang" data-lang-switch></div>
+        <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu">
+          <span class="visually-hidden">Menu</span>
+          <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-menu"/></svg>
+        </button>
+      </div>
+    </nav>
+    <div class="nav__sheet" id="menu">
+      <a href="/#work" data-vi="Dự án">Work</a><a href="/#about" data-vi="Giới thiệu">About</a><a href="/blog.html" data-vi="Blog">Notes</a><a href="/#contact" data-vi="Liên hệ">Contact</a>
+    </div>
+  </div>
+</header>
+
+<main class="article">
+  <div class="container article__layout">
+    <article class="article__inner">
+
+      <a class="back" href="/blog.html"><svg width="14" height="14" viewBox="0 0 24 24"><use href="#i-left"/></svg> <span data-vi="Về trang blog">Back to blog</span></a>
+
+      <p class="article__tag"><a class="chip chip--accent chip--product" href="https://bepluataybac.vn" target="_blank" rel="noopener"><img src="/img/logo-bepluataybac.png" alt="" width="16" height="16"> Bếp Lửa Tây Bắc</a></p>
+      <h1 data-vi="bepluataybac.vn được dựng trong vài tuần như thế nào">How bepluataybac.vn got built in a few weeks</h1>
+      <p class="article__meta"><time datetime="2026-09-01">2026-09-01</time><i></i><span data-vi="ĐỌC 4 PHÚT">4 MIN READ</span><i></i><span>TRỊNH DUY LONG</span></p>
+
+      <hr class="article__rule">
+
+      <div class="article__body">
+        <p class="lead" data-vi="Bài này ngắn, có chủ đích — trang này mới vài tuần tuổi, không phải một năm rưỡi như FPlayZone, và tôi thà nói ít còn hơn kéo dài cho có.">This one is short, on purpose — the site is a few weeks old, not a year and a half like FPlayZone, and I'd rather say less than pad it out.</p>
+
+        <figure>
+          <img src="/img/bep-tech.jpg" width="1000" height="746" loading="lazy" alt="The hero image currently live on bepluataybac.vn's homepage">
+          <figcaption data-vi="Ảnh hero đang chạy thật trên bepluataybac.vn.">The hero image on bepluataybac.vn right now.</figcaption>
+        </figure>
+
+        <p data-vi="Vẫn cùng hình hài bốn mảnh tôi hay dùng: một trang bán hàng, một API đứng sau, phía quản trị tách thành frontend và backend riêng. Quyết định thiết kế thật sự duy nhất là đảm bảo luồng đặt hàng khớp với kiểu group-buy, không phải giỏ hàng thông thường — một đơn tham gia vào một mẻ thay vì gửi đi ngay, và mẻ đó chỉ đóng lại và chuyển sang sản xuất khi đã đủ đơn, đúng y như cách các bài đăng Facebook vẫn luôn vận hành.">Same four-piece shape I keep reaching for: a storefront, an API behind it, an admin side split into its own frontend and backend. The one real design decision was making sure the checkout flow matched a group-buy, not a normal cart — an order joins a batch instead of shipping immediately, and the batch only closes and goes to production once it's full, exactly like the Facebook posts always worked.</p>
+
+        <p data-vi="Phía quản trị có thể đăng một bài viết và công bố thẳng lên Facebook trong cùng một thao tác — bài học từ việc tự làm marketing ở FPlayZone rõ ràng chưa buông tôi ra — và có một content pipeline dùng AI đang được lên kế hoạch phía trên đó, hiện vẫn chỉ là kế hoạch.">The admin side can publish a post and announce it straight to Facebook in the same action — the lesson from doing marketing myself on FPlayZone clearly hasn't let go of me — and there's an AI content pipeline planned on top of that, still just a plan for now.</p>
+
+        <p data-vi="Mười lăm năm cho sản phẩm, vài tuần cho website. Cái khoảng cách đó chính là lý do bài này ngắn đến vậy.">Fifteen years of the product, a few weeks of the website. That gap is exactly why this post is this short.</p>
+      </div>
+
+      <div class="article__foot">
+        <div>
+          <span data-vi="NGƯỜI VIẾT">WRITTEN BY</span>
+          <strong>Trịnh Duy Long</strong>
+          <p class="bio" data-vi="Mình là Long — bạn cứ gọi mình là Leo cũng được. Mình là kỹ sư backend sống ở Việt Nam, xây các hệ thống cho ví điện tử, thanh toán và sản phẩm AI — và, phần lớn một mình, cả FPlayZone.">I'm Long — you can call me Leo. I'm a backend engineer based in Vietnam, building systems for wallets, payments, and AI products — and, mostly on my own, FPlayZone.</p>
+        </div>
+        <a class="btn--sm" href="/blog.html"><svg width="15" height="15" viewBox="0 0 24 24"><use href="#i-left"/></svg> <span data-vi="Tất cả bài viết">All posts</span></a>
+      </div>
+
+    </article>
+    <aside class="article__sidebar">
+      <div class="related">
+        <p class="section__eyebrow" data-vi="LIÊN QUAN">RELATED</p>
+        <div class="ledger">
+          <a class="ledger__row" href="/blog/bepluataybac-groupbuy.html">
+            <span class="ledger__title" data-vi="15 năm bán cho bạn bè, giờ tôi mới dám làm website riêng">15 years selling to friends, only now do I dare build a real website</span>
+            <span class="ledger__tag">Bếp Lửa Tây Bắc</span>
+            <span class="ledger__read" data-vi="5 phút">5 min</span>
+            <svg class="ledger__arrow" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-right"/></svg>
+          </a>
+          <a class="ledger__row" href="/blog/bepluataybac-balance.html">
+            <span class="ledger__title" data-vi="Vừa làm FPlayZone vừa lo bán đặc sản, tôi có điên không?">Building FPlayZone while also selling smoked meat — am I out of my mind?</span>
+            <span class="ledger__tag">Bếp Lửa Tây Bắc</span>
+            <span class="ledger__read" data-vi="5 phút">5 min</span>
+            <svg class="ledger__arrow" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-right"/></svg>
+          </a>
+          <a class="ledger__row" href="/blog/bepluataybac-intro.html">
+            <span class="ledger__title" data-vi="Tiếp theo: bepluataybac.vn">What's next: bepluataybac.vn</span>
+            <span class="ledger__tag">Bếp Lửa Tây Bắc</span>
+            <span class="ledger__read" data-vi="6 phút">6 min</span>
+            <svg class="ledger__arrow" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-right"/></svg>
+          </a>
+        </div>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container"><span>© Long Trinh</span><b>BUILD a3f19c2</b></div>
+</footer>
+
+<script src="/script.js" defer></script>
+</body>
+</html>

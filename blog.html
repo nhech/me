@@ -79,6 +79,36 @@
     </div>
 
     <div class="ledger">
+      <a class="ledger__row" href="/blog/bepluataybac-tech.html">
+        <time datetime="2026-09-01">2026-09-01</time><span class="ledger__title" data-vi="bepluataybac.vn được dựng trong vài tuần như thế nào">How bepluataybac.vn got built in a few weeks</span>
+        <span class="ledger__tag">Bếp Lửa Tây Bắc</span>
+        <span class="ledger__read" data-vi="4 phút">4 min</span>
+        <svg class="ledger__arrow" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-right"/></svg>
+      </a>
+      <a class="ledger__row" href="/blog/bepluataybac-balance.html">
+        <time datetime="2026-08-30">2026-08-30</time><span class="ledger__title" data-vi="Vừa làm FPlayZone vừa lo bán đặc sản, tôi có điên không?">Building FPlayZone while also selling smoked meat — am I out of my mind?</span>
+        <span class="ledger__tag">Bếp Lửa Tây Bắc</span>
+        <span class="ledger__read" data-vi="5 phút">5 min</span>
+        <svg class="ledger__arrow" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-right"/></svg>
+      </a>
+      <a class="ledger__row" href="/blog/bepluataybac-groupbuy.html">
+        <time datetime="2026-08-29">2026-08-29</time><span class="ledger__title" data-vi="15 năm bán cho bạn bè, giờ tôi mới dám làm website riêng">15 years selling to friends, only now do I dare build a real website</span>
+        <span class="ledger__tag">Bếp Lửa Tây Bắc</span>
+        <span class="ledger__read" data-vi="5 phút">5 min</span>
+        <svg class="ledger__arrow" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-right"/></svg>
+      </a>
+      <a class="ledger__row" href="/blog/bepluataybac-family.html">
+        <time datetime="2026-08-27">2026-08-27</time><span class="ledger__title" data-vi="Bố mẹ tôi làm thịt hun khói, tôi chỉ lo phần bán hàng">My parents smoke the meat, I just handle the selling</span>
+        <span class="ledger__tag">Bếp Lửa Tây Bắc</span>
+        <span class="ledger__read" data-vi="5 phút">5 min</span>
+        <svg class="ledger__arrow" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-right"/></svg>
+      </a>
+      <a class="ledger__row" href="/blog/bepluataybac-spices.html">
+        <time datetime="2026-08-26">2026-08-26</time><span class="ledger__title" data-vi="Đặc sản Tây Bắc có gì mà ai ăn cũng khen ngon?">What actually makes Tây Bắc specialties so good?</span>
+        <span class="ledger__tag">Bếp Lửa Tây Bắc</span>
+        <span class="ledger__read" data-vi="5 phút">5 min</span>
+        <svg class="ledger__arrow" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-right"/></svg>
+      </a>
       <a class="ledger__row" href="/blog/bepluataybac-intro.html">
         <time datetime="2026-08-24">2026-08-24</time><span class="ledger__title" data-vi="Tiếp theo: bepluataybac.vn">What's next: bepluataybac.vn</span>
         <span class="ledger__tag">Bếp Lửa Tây Bắc</span>
@@ -157,25 +187,38 @@
 <script src="/script.js" defer></script>
 <script>
 (function () {
-  var wrap = document.querySelector("[data-ledger-filter]");
-  if (!wrap) return;
-  var buttons = wrap.querySelectorAll("[data-filter]");
+  var now = new Date();
+  var today = now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0") + "-" + String(now.getDate()).padStart(2, "0");
   var rows = document.querySelectorAll(".ledger__row");
-  wrap.addEventListener("click", function (e) {
-    var btn = e.target.closest("[data-filter]");
-    if (!btn) return;
-    buttons.forEach(function (b) {
-      b.classList.toggle("chip--active", b === btn);
-      b.setAttribute("aria-pressed", b === btn ? "true" : "false");
-    });
-    var filter = btn.getAttribute("data-filter");
+  var wrap = document.querySelector("[data-ledger-filter]");
+  var buttons = wrap ? wrap.querySelectorAll("[data-filter]") : [];
+  var currentFilter = "all";
+
+  function applyVisibility() {
     rows.forEach(function (row) {
+      var time = row.querySelector("time");
+      var scheduled = time && time.getAttribute("datetime") > today;
       var tag = row.querySelector(".ledger__tag");
-      var match = filter === "all" || (tag && tag.textContent.trim() === filter);
-      if (match) row.removeAttribute("hidden");
+      var matches = currentFilter === "all" || (tag && tag.textContent.trim() === currentFilter);
+      if (!scheduled && matches) row.removeAttribute("hidden");
       else row.setAttribute("hidden", "");
     });
-  });
+  }
+
+  if (wrap) {
+    wrap.addEventListener("click", function (e) {
+      var btn = e.target.closest("[data-filter]");
+      if (!btn) return;
+      buttons.forEach(function (b) {
+        b.classList.toggle("chip--active", b === btn);
+        b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+      });
+      currentFilter = btn.getAttribute("data-filter");
+      applyVisibility();
+    });
+  }
+
+  applyVisibility();
 })();
 </script>
 </body>

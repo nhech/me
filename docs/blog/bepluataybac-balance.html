@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vừa làm FPlayZone vừa lo bán đặc sản, tôi có điên không? — Trịnh Duy Long</title>
+<meta name="description" content="Có tuần tôi vừa sửa lỗi race condition trong payout lúc nửa đêm, vừa đóng gói một mẻ thịt trâu gác bếp trước giờ đi làm ngay sáng hôm sau.">
+<meta name="keywords" content="Bếp Lửa Tây Bắc, FPlayZone, cân bằng nhiều dự án, side project, work-life balance">
+<meta property="article:section" content="Bếp Lửa Tây Bắc">
+<meta property="article:tag" content="Bếp Lửa Tây Bắc">
+<meta property="article:tag" content="FPlayZone">
+<meta property="article:tag" content="cân bằng nhiều dự án">
+<meta property="article:tag" content="side project">
+<link rel="canonical" href="https://longtd.me/blog/bepluataybac-balance.html">
+<link rel="alternate" hreflang="vi" href="https://longtd.me/blog/bepluataybac-balance.html">
+<link rel="alternate" hreflang="en" href="https://longtd.me/en/blog/bepluataybac-balance.html">
+<link rel="alternate" hreflang="x-default" href="https://longtd.me/blog/bepluataybac-balance.html">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://longtd.me/blog/bepluataybac-balance.html">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="Vừa làm FPlayZone vừa lo bán đặc sản, tôi có điên không?">
+<meta property="og:site_name" content="longtd.me">
+<meta property="og:description" content="Có tuần tôi vừa sửa lỗi race condition trong payout lúc nửa đêm, vừa đóng gói một mẻ thịt trâu gác bếp trước giờ đi làm ngay sáng hôm sau.">
+<meta property="og:image" content="https://longtd.me/og-vi.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="longtd.me — Tôi xây những hệ thống backend đáng tin cậy. Trịnh Duy Long, Kỹ sư Backend.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://longtd.me/og-vi.png">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="preload" href="/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/geist-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","headline":"Building FPlayZone while also selling smoked meat — am I out of my mind?","author":{"@type":"Person","name":"Trịnh Duy Long","url":"https://longtd.me"},"publisher":{"@type":"Person","name":"Trịnh Duy Long"},"keywords":"Bếp Lửa Tây Bắc, FPlayZone, cân bằng nhiều dự án, side project, work-life balance","mainEntityOfPage":"https://longtd.me/blog/bepluataybac-balance.html"}
+</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-GPVBMXMHC7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-GPVBMXMHC7');
+</script>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<g id="i-left" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></g>
+<g id="i-right" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></g>
+<g id="i-menu" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></g>
+</defs></svg>
+
+<header class="site-header">
+  <div class="container">
+    <nav class="nav" aria-label="Primary">
+      <a class="brand" href="/">longtd.me</a>
+      <div class="nav__links">
+        <a href="/#work">Dự án</a>
+        <a href="/#about">Giới thiệu</a>
+        <a href="/blog.html" aria-current="page">Blog</a>
+        <a href="/#contact">Liên hệ</a>
+      </div>
+      <div class="nav__end">
+        <div class="lang"><a class="lang__opt" href="/blog/bepluataybac-balance.html" hreflang="vi" aria-current="page">VI</a><a class="lang__opt" href="/en/blog/bepluataybac-balance.html" hreflang="en">EN</a></div>
+        <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu">
+          <span class="visually-hidden">Menu</span>
+          <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-menu"/></svg>
+        </button>
+      </div>
+    </nav>
+    <div class="nav__sheet" id="menu">
+      <a href="/#work">Dự án</a><a href="/#about">Giới thiệu</a><a href="/blog.html">Blog</a><a href="/#contact">Liên hệ</a>
+    </div>
+  </div>
+</header>
+
+<main class="article">
+  <div class="container article__layout">
+    <article class="article__inner">
+
+      <a class="back" href="/blog.html"><svg width="14" height="14" viewBox="0 0 24 24"><use href="#i-left"/></svg> <span>Về trang blog</span></a>
+
+      <p class="article__tag"><a class="chip chip--accent chip--product" href="https://bepluataybac.vn" target="_blank" rel="noopener"><img src="/img/logo-bepluataybac.png" alt="" width="16" height="16"> Bếp Lửa Tây Bắc</a></p>
+      <h1>Vừa làm FPlayZone vừa lo bán đặc sản, tôi có điên không?</h1>
+      <p class="article__meta"><time datetime="2026-08-30">2026-08-30</time><i></i><span>ĐỌC 5 PHÚT</span><i></i><span>TRỊNH DUY LONG</span></p>
+
+      <hr class="article__rule">
+
+      <div class="article__body">
+        <p class="lead">Có tuần tôi vừa sửa lỗi race condition trong payout lúc nửa đêm, vừa đóng gói một mẻ thịt trâu gác bếp trước giờ đi làm ngay sáng hôm sau. Tôi thôi giả vờ đó là một câu nghe hợp lý, và chuyển sang mô tả thật nó vận hành ra sao.</p>
+
+        <p>Hai việc không thực sự tranh giành cùng một khung giờ như người ta hay nghĩ. FPlayZone cần những khối thời gian dài, liền mạch — kiểu tập trung chỉ có được vào đêm khuya hoặc sáng sớm. bepluataybac cần những lần check ngắn, thường xuyên rải trong ngày — một tin nhắn ở đây, một tấm ảnh ở kia, xác nhận một mẻ đã đủ đơn. Một bên là chạy marathon, bên kia giống tiếng ồn nền tôi tranh thủ xem giữa các cuộc họp hơn.</p>
+
+        <figure>
+          <img src="/img/bep-balance.jpg" width="800" height="429" loading="lazy" alt="Sliced lạp xưởng sausage plated with carved carrot garnish">
+          <figcaption>Phần thưởng cuối cùng của cả hai công việc, trên cùng một đĩa.</figcaption>
+        </figure>
+
+        <h2>Vì sao không bỏ bớt một cái</h2>
+        <p>FPlayZone là thứ tôi xây vì nó làm tôi khó chịu. bepluataybac là thứ đã âm thầm hỗ trợ gia đình tôi suốt mười lăm năm, từ trước khi tôi viết dòng code đầu tiên. Bỏ bớt cái nào cũng thấy giống kiểu hiệu quả sai chỗ.</p>
+
+        <p>Tôi có điên không? Chắc có hơi. Nhưng đó là kiểu hơi điên cụ thể đã hoạt động tốt suốt một năm rưỡi nay.</p>
+      </div>
+
+      <div class="article__foot">
+        <div>
+          <span>NGƯỜI VIẾT</span>
+          <strong>Trịnh Duy Long</strong>
+          <p class="bio">Mình là Long — bạn cứ gọi mình là Leo cũng được. Mình là kỹ sư backend sống ở Việt Nam, xây các hệ thống cho ví điện tử, thanh toán và sản phẩm AI — và, phần lớn một mình, cả FPlayZone.</p>
+        </div>
+        <a class="btn--sm" href="/blog.html"><svg width="15" height="15" viewBox="0 0 24 24"><use href="#i-left"/></svg> <span>Tất cả bài viết</span></a>
+      </div>
+
+    </article>
+    <aside class="article__sidebar">
+      <div class="related">
+        <p class="section__eyebrow">LIÊN QUAN</p>
+        <div class="ledger">
+          <a class="ledger__row" href="/blog/fplayzone-9-reflection.html">
+            <span class="ledger__title">Phần 9: lần đầu có khách hàng thật sự đặt sân, cảm giác đó thật sự rất tuyệt...</span>
+            <span class="ledger__tag">FPlayZone</span>
+            <span class="ledger__read">7 phút</span>
+            <svg class="ledger__arrow" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-right"/></svg>
+          </a>
+          <a class="ledger__row" href="/blog/bepluataybac-groupbuy.html">
+            <span class="ledger__title">15 năm bán cho bạn bè, giờ tôi mới dám làm website riêng</span>
+            <span class="ledger__tag">Bếp Lửa Tây Bắc</span>
+            <span class="ledger__read">5 phút</span>
+            <svg class="ledger__arrow" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-right"/></svg>
+          </a>
+          <a class="ledger__row" href="/blog/bepluataybac-tech.html">
+            <span class="ledger__title">bepluataybac.vn được dựng trong vài tuần như thế nào</span>
+            <span class="ledger__tag">Bếp Lửa Tây Bắc</span>
+            <span class="ledger__read">4 phút</span>
+            <svg class="ledger__arrow" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-right"/></svg>
+          </a>
+        </div>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container"><span>© Long Trinh</span><b>BUILD 59d6a66 · 79 kB</b></div>
+</footer>
+
+<script src="/script.js" defer></script>
+</body>
+</html>

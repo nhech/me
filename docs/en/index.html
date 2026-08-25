@@ -297,6 +297,36 @@
       <a class="btn--sm" href="/en/blog.html"><span>All notes</span> <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-right"/></svg></a>
     </div>
     <div class="ledger">
+      <a class="ledger__row" href="/en/blog/bepluataybac-tech.html">
+        <time datetime="2026-09-01">2026-09-01</time><span class="ledger__title">How bepluataybac.vn got built in a few weeks</span>
+        <span class="ledger__tag">Bếp Lửa Tây Bắc</span>
+        <span class="ledger__read">4 min</span>
+        <svg class="ledger__arrow" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-right"/></svg>
+      </a>
+      <a class="ledger__row" href="/en/blog/bepluataybac-balance.html">
+        <time datetime="2026-08-30">2026-08-30</time><span class="ledger__title">Building FPlayZone while also selling smoked meat — am I out of my mind?</span>
+        <span class="ledger__tag">Bếp Lửa Tây Bắc</span>
+        <span class="ledger__read">5 min</span>
+        <svg class="ledger__arrow" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-right"/></svg>
+      </a>
+      <a class="ledger__row" href="/en/blog/bepluataybac-groupbuy.html">
+        <time datetime="2026-08-29">2026-08-29</time><span class="ledger__title">15 years selling to friends, only now do I dare build a real website</span>
+        <span class="ledger__tag">Bếp Lửa Tây Bắc</span>
+        <span class="ledger__read">5 min</span>
+        <svg class="ledger__arrow" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-right"/></svg>
+      </a>
+      <a class="ledger__row" href="/en/blog/bepluataybac-family.html">
+        <time datetime="2026-08-27">2026-08-27</time><span class="ledger__title">My parents smoke the meat, I just handle the selling</span>
+        <span class="ledger__tag">Bếp Lửa Tây Bắc</span>
+        <span class="ledger__read">5 min</span>
+        <svg class="ledger__arrow" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-right"/></svg>
+      </a>
+      <a class="ledger__row" href="/en/blog/bepluataybac-spices.html">
+        <time datetime="2026-08-26">2026-08-26</time><span class="ledger__title">What actually makes Tây Bắc specialties so good?</span>
+        <span class="ledger__tag">Bếp Lửa Tây Bắc</span>
+        <span class="ledger__read">5 min</span>
+        <svg class="ledger__arrow" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-right"/></svg>
+      </a>
       <a class="ledger__row" href="/en/blog/bepluataybac-intro.html">
         <time datetime="2026-08-24">2026-08-24</time><span class="ledger__title">What's next: bepluataybac.vn</span>
         <span class="ledger__tag">Bếp Lửa Tây Bắc</span>
@@ -389,10 +419,20 @@
       <a href="https://linkedin.com/in/nhech" target="_blank" rel="noopener">LinkedIn</a>
       <a href="mailto:longtd3012@gmail.com">Email</a>
     </div>
-    <b>BUILD a097307 · 63 kB</b>
+    <b>BUILD 59d6a66 · 79 kB</b>
   </div>
 </footer>
 
 <script src="/script.js" defer></script>
+<script>
+(function () {
+  var now = new Date();
+  var today = now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0") + "-" + String(now.getDate()).padStart(2, "0");
+  document.querySelectorAll(".ledger__row").forEach(function (row) {
+    var time = row.querySelector("time");
+    if (time && time.getAttribute("datetime") > today) row.setAttribute("hidden", "");
+  });
+})();
+</script>
 </body>
 </html>
